@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Decalboyz Website Admin</title>
+<style>
+:root{--bg:#0d0d0f;--card:#1b1b20;--line:#2a2a31;--text:#f4f4f5;--muted:#a1a1aa;--red:#e11d2e;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;padding-bottom:60px}
+header{position:sticky;top:0;z-index:5;background:#0d0d0ff2;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:18px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.tabs button{flex:none}
+button,.btn{font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid #3f3f46;background:#ffffff0d;color:#fff;cursor:pointer}
+button.on,.btn-red{background:var(--red);border-color:var(--red)}
+.btn-green{background:#15803d;border-color:#15803d}
+button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.muted{color:var(--muted);font-size:14px}
+h2{font-size:20px;margin:6px 0 12px}
+label{display:block;font-size:13px;font-weight:700;color:#d4d4d8;margin:12px 0 5px}
+input,textarea,select{width:100%;background:#0f0f12;border:1px solid #33333b;border-radius:10px;padding:11px 12px;color:var(--text);font:inherit;font-size:16px}
+textarea{min-height:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stars{color:#fbbf24;font-size:18px;letter-spacing:2px}
+.rev img{width:120px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:12px}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#f59e0b33;color:#fbbf24}
+.pill.ok{background:#22c55e26;color:#4ade80}
+.grid{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td input{min-width:90px;padding:8px;font-size:15px}
+.pair{display:flex;gap:8px}
+.pair input{width:50%}
+.ba{display:flex;gap:8px;align-items:center}
+.ba img{width:90px;height:120px;object-fit:cover;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#15803d;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;display:none;z-index:9}
+.center{text-align:center;padding:60px 16px}
+.day{display:grid;grid-template-columns:60px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px}
+.day input[type=checkbox]{width:22px;height:22px}
+</style>
+<script>window.NEED_AUTH=true;</script>
+<script src="firebase-config.js"></script>
+<script src="fb.js"></script>
+<script src="defaults.js"></script>
+</head>
+<body>
+<header><b>Decalboyz · Website Admin</b><span id="who" class="muted"></span></header>
+<main id="app"><div class="center muted">Naglo-load…</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, tab='rev';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function toast(t,bad){var e=document.getElementById('toast');e.textContent=t;e.style.background=bad?'#b91c1c':'#15803d';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},2600)}
+  function fail(e){console.warn(e);toast(e&&e.code==='permission-denied'?'Bawal: hindi admin ang account na ito':'May error: '+(e&&e.message||e),true)}
+
+  window.dbReady.then(function(d){
+    db=d;
+    if(!db){app.innerHTML='<div class="card"><h2>Hindi pa naka-setup</h2><p class="muted">Kailangan munang ilagay ang Firebase settings sa <b>firebase-config.js</b>. Sabihin lang kay Claude.</p></div>';return}
+    var auth=firebase.auth(), prov=new firebase.auth.GoogleAuthProvider();
+    prov.setCustomParameters({prompt:'select_account'});
+    function signIn(){auth.signInWithPopup(prov).catch(function(e){if(/popup/.test(e.code)||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov);else fail(e)})}
+    auth.onAuthStateChanged(function(u){
+      if(!u){app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Mag-login gamit ang admin Gmail ng Decalboyz.</p><button class="btn-red" id="login">Login with Google</button></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
+      document.getElementById('who').innerHTML=esc(u.email)+' · <a href="#" id="out" style="color:#a1a1aa">Logout</a>';
+      document.getElementById('out').onclick=function(e){e.preventDefault();auth.signOut()};
+      render();
+    });
+  });
+
+  function render(){
+    var T=[['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After']];
+    app.innerHTML='<div class="tabs">'+T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="pane"><p class="muted">Naglo-load…</p></div>';
+    app.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
+    ({rev:reviews,price:prices,info:info,ba:beforeAfter})[tab](document.getElementById('pane'));
+  }
+
+  /* Reviews */
+  function reviews(p){
+    db.collection('reviews').get().then(function(q){
+      var l=q.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+      l.sort(function(a,b){return (a.approved===b.approved?0:a.approved?1:-1)||((b.createdAt&&b.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0))});
+      var pend=l.filter(function(x){return !x.approved}).length;
+      p.innerHTML='<p class="muted" style="margin-bottom:10px">'+pend+' naghihintay ng approve · '+(l.length-pend)+' naka-post sa website</p>'+
+        (l.length?'':'<div class="card muted">Wala pang review.</div>')+
+        l.map(function(r){
+          var d=r.createdAt&&r.createdAt.seconds?new Date(r.createdAt.seconds*1000).toLocaleString('en-PH'):'';
+          return '<div class="card rev">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="">':'')+
+            '<span class="pill '+(r.approved?'ok':'')+'">'+(r.approved?'Naka-post':'Naghihintay')+'</span>'+
+            '<div class="stars">'+'★★★★★'.slice(0,r.rating)+'<span style="color:#3f3f46">'+'★★★★★'.slice(r.rating)+'</span></div>'+
+            '<b>'+esc(r.name)+'</b> <span class="muted">'+esc(r.vehicle||'')+' · '+esc(d)+'</span><p style="margin-top:6px;white-space:pre-line">'+esc(r.text)+'</p>'+
+            '<div class="row" style="clear:both">'+(r.approved?'<button data-a="hide" data-id="'+r.id+'">Itago</button>':'<button class="btn-green" data-a="ok" data-id="'+r.id+'">✓ I-approve</button>')+
+            '<button data-a="del" data-id="'+r.id+'">Burahin</button></div></div>';
+        }).join('');
+      p.onclick=function(e){
+        var b=e.target.closest('button[data-a]');if(!b)return;var ref=db.collection('reviews').doc(b.dataset.id),a=b.dataset.a;b.disabled=true;
+        (a==='del'?ref.delete():ref.update({approved:a==='ok'})).then(function(){toast(a==='ok'?'Naka-post na sa website':a==='hide'?'Itinago':'Nabura');reviews(p)}).catch(fail);
+      };
+    }).catch(function(e){fail(e);p.innerHTML='<div class="card muted">Hindi mabasa ang reviews. Siguraduhing admin ang account na ito.</div>'});
+  }
+
+  /* Prices */
+  function prices(p){
+    db.collection('site').doc('prices').get().then(function(s){
+      var P=s.exists&&(s.data().services||[]).length?s.data():JSON.parse(JSON.stringify(D.prices));
+      function draw(){
+        p.innerHTML='<div class="card"><h2>Presyo ng estimator</h2><p class="muted">Ilagay ang pinakamababa at pinakamataas na presyo (piso). Kung blangko, "Price on request" ang lalabas sa customer.</p>'+
+        '<div class="grid" style="margin-top:12px"><table><tr><th>Serbisyo</th>'+P.vehicles.map(function(v){return '<th>'+esc(v.name)+'</th>'}).join('')+'</tr>'+
+        P.services.map(function(sv,si){return '<tr><td><input data-sn="'+si+'" value="'+esc(sv.name)+'" style="min-width:160px"><button data-rm="'+si+'" style="margin-top:4px;padding:4px 10px;font-size:12px">Alisin</button></td>'+
+          P.vehicles.map(function(v){var r=(sv.prices||{})[v.id]||['',''];return '<td><div class="pair"><input inputmode="numeric" placeholder="mula" data-s="'+si+'" data-v="'+v.id+'" data-k="0" value="'+esc(r[0]||'')+'"><input inputmode="numeric" placeholder="hanggang" data-s="'+si+'" data-v="'+v.id+'" data-k="1" value="'+esc(r[1]||'')+'"></div></td>'}).join('')+'</tr>'}).join('')+
+        '</table></div><div class="row"><button id="addSvc">+ Dagdag serbisyo</button></div></div>'+
+        '<div class="card"><h2>Dagdag sa presyo ayon sa finish (%)</h2>'+(P.finishes||[]).map(function(f,i){return '<label>'+esc(f.name)+'</label><input inputmode="numeric" data-f="'+i+'" value="'+esc(f.add||0)+'">'}).join('')+
+        '<label>Paalala sa customer</label><textarea id="pnote">'+esc(P.note||'')+'</textarea></div>'+
+        '<button class="btn-red" id="saveP" style="width:100%;padding:14px">I-save ang presyo</button>';
+        p.oninput=function(e){var t=e.target,num=function(x){x=String(x).replace(/[^\d.]/g,'');return x?+x:''};
+          if(t.dataset.s!=null){var sv=P.services[+t.dataset.s];sv.prices=sv.prices||{};var r=sv.prices[t.dataset.v]||['',''];r[+t.dataset.k]=num(t.value);sv.prices[t.dataset.v]=r}
+          else if(t.dataset.sn!=null)P.services[+t.dataset.sn].name=t.value;
+          else if(t.dataset.f!=null)P.finishes[+t.dataset.f].add=+num(t.value)||0;
+          else if(t.id==='pnote')P.note=t.value;};
+        p.onclick=function(e){var t=e.target;
+          if(t.id==='addSvc'){P.services.push({id:'s'+Date.now(),name:'Bagong serbisyo',prices:{}});draw()}
+          else if(t.dataset.rm!=null){P.services.splice(+t.dataset.rm,1);draw()}
+          else if(t.id==='saveP'){
+            // drop empty rows and fix min/max order
+            P.services.forEach(function(sv){Object.keys(sv.prices||{}).forEach(function(k){var r=sv.prices[k];if(!r[0]&&!r[1])delete sv.prices[k];else{if(!r[0])r[0]=r[1];if(!r[1])r[1]=r[0];if(+r[1]<+r[0])r.reverse()}})});
+            t.disabled=true;db.collection('site').doc('prices').set(P).then(function(){toast('Na-save! Makikita na sa website.')}).catch(fail).then(function(){t.disabled=false})}
+        };
+      }
+      draw();
+    }).catch(fail);
+  }
+
+  /* Hours & location */
+  function info(p){
+    db.collection('site').doc('info').get().then(function(s){
+      var I=Object.assign(JSON.parse(JSON.stringify(D.info)),s.exists?s.data():{});
+      var names=['Linggo','Lunes','Martes','Miyerkules','Huwebes','Biyernes','Sabado'];
+      p.innerHTML='<div class="card"><h2>Lokasyon</h2>'+
+        '<label>Address na makikita ng customer</label><input id="iAddr" value="'+esc(I.address)+'">'+
+        '<label>Hahanapin sa mapa (address, pangalan sa Google Maps, o coordinates gaya ng 13.9411, 121.1631)</label><input id="iQ" value="'+esc(I.mapQuery)+'">'+
+        '<label>Google Maps link ng shop (optional, pang "Get directions")</label><input id="iLink" placeholder="https://maps.app.goo.gl/..." value="'+esc(I.mapLink)+'">'+
+        '<p class="muted" style="margin-top:6px">Tip: sa Google Maps, pindutin ang pin ng shop → Share → Copy link, tapos i-paste dito.</p></div>'+
+        '<div class="card"><h2>Oras ng bukas</h2>'+I.hours.map(function(h,i){return '<div class="day"><b>'+names[i].slice(0,3)+'</b><input type="time" data-i="'+i+'" data-k="open" value="'+esc(h.open)+'"><input type="time" data-i="'+i+'" data-k="close" value="'+esc(h.close)+'"><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-i="'+i+'" data-k="closed"'+(h.closed?' checked':'')+'>Sarado</label></div>'}).join('')+
+        '<label>Paalala</label><input id="iNote" value="'+esc(I.hoursNote)+'"></div>'+
+        '<button class="btn-red" id="saveI" style="width:100%;padding:14px">I-save</button>';
+      p.onclick=function(e){if(e.target.id!=='saveI')return;
+        I.address=document.getElementById('iAddr').value.trim();I.mapQuery=document.getElementById('iQ').value.trim();
+        I.mapLink=document.getElementById('iLink').value.trim();I.hoursNote=document.getElementById('iNote').value.trim();
+        if(I.mapLink&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps)/.test(I.mapLink)){toast('Google Maps link lang ang pwede',true);return}
+        [].forEach.call(p.querySelectorAll('[data-i]'),function(x){var h=I.hours[+x.dataset.i];h[x.dataset.k]=x.type==='checkbox'?x.checked:x.value});
+        e.target.disabled=true;db.collection('site').doc('info').set(I).then(function(){toast('Na-save!')}).catch(fail).then(function(){e.target.disabled=false})};
+    }).catch(fail);
+  }
+
+  /* Before / After */
+  function shrink(file){return new Promise(function(ok,bad){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var k=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var q=.8,o=c.toDataURL('image/jpeg',q);while(o.length>420000&&q>.4){q-=.1;o=c.toDataURL('image/jpeg',q)}ok(o)};img.onerror=bad;img.src=u})}
+  function beforeAfter(p){
+    db.collection('site_ba').get().then(function(q){
+      var l=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (a.order||0)-(b.order||0)});
+      p.innerHTML='<div class="card"><h2>Bagong before/after</h2><p class="muted">Mas maganda kung pareho ang anggulo ng dalawang litrato.</p>'+
+        '<label>BEFORE na litrato</label><input type="file" accept="image/*" id="fB"><label>AFTER na litrato</label><input type="file" accept="image/*" id="fA">'+
+        '<label>Caption (English)</label><input id="cap" placeholder="e.g. Toyota Vios, satin black full wrap"><div class="row"><button class="btn-red" id="addBA">I-upload</button></div></div>'+
+        '<h2>Nasa website ('+(l.length||'gamit ang sample na litrato')+')</h2>'+
+        l.map(function(x){return '<div class="card ba"><img src="'+esc(x.before)+'" alt=""><img src="'+esc(x.after)+'" alt=""><div style="flex:1"><div>'+esc(x.caption||'')+'</div><div class="row"><button data-del="'+x.id+'">Burahin</button></div></div></div>'}).join('');
+      p.onclick=function(e){var t=e.target;
+        if(t.dataset.del){t.disabled=true;db.collection('site_ba').doc(t.dataset.del).delete().then(function(){toast('Nabura');beforeAfter(p)}).catch(fail)}
+        if(t.id==='addBA'){var b=document.getElementById('fB').files[0],a=document.getElementById('fA').files[0];
+          if(!b||!a){toast('Pumili ng before at after na litrato',true);return}
+          t.disabled=true;t.textContent='Ina-upload…';
+          Promise.all([shrink(b),shrink(a)]).then(function(r){return db.collection('site_ba').add({before:r[0],after:r[1],caption:document.getElementById('cap').value.trim().slice(0,120),order:Date.now()})})
+            .then(function(){toast('Naka-post na!');beforeAfter(p)}).catch(function(x){fail(x);t.disabled=false;t.textContent='I-upload'})}
+      };
+    }).catch(fail);
+  }
+})();
+</script>
+</body>
+</html>
