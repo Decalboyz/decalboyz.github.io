@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Your Decals | Decalboyz Lipa Batangas</title>
+<meta name="description" content="Design your own motorcycle decals online. Pick your bike, change the colors, gradient, name and race number, see a live preview, then send it to Decalboyz Lipa.">
+<meta property="og:title" content="Design Your Own Decals | Decalboyz">
+<meta property="og:description" content="Pick your bike, choose your colors, name and race number, and see it live. Stick it. Style it. Ride it.">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d2e'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='36' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontCss" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Black+Ops+One&family=Permanent+Marker&family=Racing+Sans+One&family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--bg2:#151519;--card:#1b1b20;--line:#2a2a31;--text:#f4f4f5;--muted:#a1a1aa;--red:#e11d2e;--red2:#ff3b4a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+nav{position:sticky;top:0;z-index:40;background:#0d0d0fe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;text-decoration:none;font-style:italic;text-transform:uppercase}
+.logo span{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;color:#fff;background:#ffffff14}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red)}.btn-red:hover{background:var(--red2)}
+.btn-blue{background:#0a7cff}
+.btn-ghost{border-color:#ffffff40;background:transparent}
+.btn-sm{padding:8px 14px;font-size:13px}
+.page{max-width:1240px;margin:0 auto;padding:20px 16px 120px}
+.head{margin:8px 0 18px}
+.head .k{color:var(--red2);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+.head h1{font-size:clamp(30px,5vw,46px);margin-top:4px}
+.head p{color:var(--muted);max-width:640px;margin-top:6px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.stage{position:sticky;top:70px;background:radial-gradient(ellipse at 50% 85%,#2a2a33 0%,#141418 55%,#0d0d0f 100%);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;z-index:5}
+@media(max-width:900px){.stage{top:58px;border-radius:0 0 16px 16px;margin:0 -16px;border-left:0;border-right:0}}
+.stage svg{width:100%;height:auto;display:block}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 6px}
+.seg{display:inline-flex;background:#0d0d0f;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+.mlabel{font-family:Anton,Impact,sans-serif;font-size:18px;letter-spacing:.5px;text-transform:uppercase}
+.mlabel small{font-family:Inter,sans-serif;color:var(--muted);font-size:12px;text-transform:none;letter-spacing:0;margin-left:6px}
+.note{color:var(--muted);font-size:12px;padding:6px 6px 0}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.panel h3 i{font-style:normal;background:var(--red);color:#fff;font:800 12px Inter,sans-serif;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+label.l{display:block;font-size:13px;font-weight:600;color:#d4d4d8;margin:10px 0 6px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #33333b;background:#0f0f12;color:var(--text);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.bikes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.bike{border:1.5px solid var(--line);background:#111114;border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--text);font:600 13px Inter,sans-serif}
+.bike svg{width:100%;height:46px;display:block;margin-bottom:4px}
+.bike small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.bike.on{border-color:var(--red);background:#e11d2e1a}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#111114;color:var(--text);border-radius:999px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.chip.on{border-color:var(--red);background:#e11d2e22}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.preset{border:1.5px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:#111;color:#fff;font:600 11px Inter,sans-serif}
+.preset span{display:block;height:30px}
+.preset b{display:block;padding:5px 4px;font-weight:600}
+.colorrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cpick{display:flex;align-items:center;gap:8px;background:#0f0f12;border:1px solid #33333b;border-radius:10px;padding:5px 10px 5px 5px;font-size:13px;color:#d4d4d8;cursor:pointer}
+.cpick input{width:34px;height:30px;border:0;border-radius:7px;background:none;padding:0;cursor:pointer}
+.cpick input::-webkit-color-swatch-wrapper{padding:0}.cpick input::-webkit-color-swatch{border:1px solid #fff3;border-radius:7px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:#d4d4d8;margin-top:10px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--red)}
+.price{background:#0f0f12;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price b{font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--red2);font-weight:400;white-space:nowrap}
+.price small{color:var(--muted);font-size:12px;display:block}
+.err{color:#ff7b8a;font-size:13px;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sheet{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px}
+.sheet.open{display:flex}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet .card{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.sheet p{color:var(--muted);font-size:14px}
+.sheet img{width:100%;border-radius:12px;margin:12px 0;background:#111}
+pre.msg{white-space:pre-wrap;background:#0f0f12;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 Inter,sans-serif;margin:10px 0;color:#e4e4e7;max-height:220px;overflow:auto}
+.toast{color:#86efac;font-size:13px;min-height:18px;margin-top:8px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px;color:#d4d4d8}
+.steps span{background:#0f0f12;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.sticky a{flex:1;box-shadow:0 8px 24px #0009}
+@media(max-width:900px){.sticky{display:flex}}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 16px 90px;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="./">Decal<span>boyz</span></a>
+  <a class="btn btn-ghost btn-sm" href="./#book">Back to site</a>
+</div></nav>
+
+<div class="page">
+  <div class="head">
+    <div class="k">Decal Designer · Beta</div>
+    <h1>Design your own decals</h1>
+    <p>Pick your bike, choose your colors, add your name and race number, and see it live. When you like it, send it to us and we'll print and install it.</p>
+  </div>
+
+  <div class="layout">
+    <!-- PREVIEW -->
+    <div class="stage" id="stage">
+      <div class="stagebar">
+        <div class="mlabel" id="mLabel">Honda Click 125</div>
+        <div class="seg" id="sideSeg"><button type="button" data-v="L" class="on">Left side</button><button type="button" data-v="R">Right side</button></div>
+      </div>
+      <svg id="art" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live preview of your decal design"></svg>
+      <div class="note">Preview only. Our artist will clean up the final layout to fit your exact bike before printing.</div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div>
+      <div class="panel">
+        <h3><i>1</i>Choose your bike</h3>
+        <div class="bikes" id="bikes"></div>
+        <label class="l" for="ver">Version</label>
+        <select id="ver"></select>
+      </div>
+
+      <div class="panel">
+        <h3><i>2</i>Pick a style</h3>
+        <div class="chips" id="styles"></div>
+        <label class="l">Quick color combos</label>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div class="panel">
+        <h3><i>3</i>Colors &amp; gradient</h3>
+        <div class="chips" id="grads"></div>
+        <label class="l">Base colors</label>
+        <div class="colorrow">
+          <label class="cpick"><input type="color" id="c1">Color 1</label>
+          <label class="cpick" id="c2wrap"><input type="color" id="c2">Color 2</label>
+          <button type="button" class="btn btn-sm" id="swap" title="Swap colors">⇄ Swap</button>
+        </div>
+        <label class="l">Stripe colors</label>
+        <div class="colorrow">
+          <label class="cpick"><input type="color" id="a1">Stripe 1</label>
+          <label class="cpick"><input type="color" id="a2">Stripe 2</label>
+        </div>
+        <div class="sw" id="quickSw"></div>
+        <label class="l">Finish</label>
+        <div class="chips" id="finish"></div>
+      </div>
+
+      <div class="panel">
+        <h3><i>4</i>Name &amp; race number</h3>
+        <label class="l" for="nm">Name or text on the side</label>
+        <input type="text" id="nm" maxlength="18" placeholder="e.g. JUNIOR">
+        <div class="row">
+          <div><label class="l" for="font">Font</label><select id="font"></select></div>
+          <div><label class="l" for="num">Race number</label><input type="text" id="num" maxlength="3" inputmode="numeric" placeholder="e.g. 46"></div>
+        </div>
+        <label class="l">Text colors</label>
+        <div class="colorrow">
+          <label class="cpick"><input type="color" id="tc">Name</label>
+          <label class="cpick"><input type="color" id="to">Outline</label>
+          <label class="cpick"><input type="color" id="nc">Number</label>
+          <label class="cpick"><input type="color" id="nb">Number plate</label>
+        </div>
+        <label class="toggle"><input type="checkbox" id="brand" checked> Add small "Decalboyz" tag</label>
+      </div>
+
+      <div class="panel" id="order">
+        <h3><i>5</i>Send it to us</h3>
+        <div class="row">
+          <div><label class="l" for="cName">Your name *</label><input type="text" id="cName" autocomplete="name"></div>
+          <div><label class="l" for="cPhone">Mobile number *</label><input type="tel" id="cPhone" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
+        </div>
+        <div class="row">
+          <div><label class="l" for="cColor">Bike color</label><input type="text" id="cColor" placeholder="e.g. Matte black"></div>
+          <div><label class="l" for="cDate">Preferred install date</label><input type="date" id="cDate"></div>
+        </div>
+        <label class="l" for="cNotes">Notes for our artist</label>
+        <textarea id="cNotes" rows="2" placeholder="Sponsor logos, extra text, changes you want…"></textarea>
+        <div class="price"><div>Full printed decals<small>Includes installation. Final price depends on your design.</small></div><b>₱1,300 – ₱2,000</b></div>
+        <div class="err" id="err" hidden>Please enter your name and a valid mobile number.</div>
+        <div class="actions">
+          <button type="button" class="btn btn-red" id="sendBtn" style="flex:1">Send my design</button>
+          <button type="button" class="btn" id="dlBtn">Save image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky"><a href="#order" class="btn btn-red">Send my design</a></div>
+
+<footer>Decalboyz · Lipa City, Batangas · Call / text <a href="tel:+639171586498">0917-158-6498</a> · Stick it. Style it. Ride it.</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="card">
+    <h3 id="shTitle">Almost done!</h3>
+    <p>Two quick steps so we get your exact design:</p>
+    <div class="steps"><span>1. Save the design image</span><span>2. Send the message + image on Messenger or text</span></div>
+    <img id="shImg" alt="Your decal design">
+    <div class="actions" style="margin-top:0">
+      <a class="btn" id="shSave" download="Decalboyz-design.png">⬇ Save image</a>
+      <button type="button" class="btn" id="shCopy">Copy message</button>
+    </div>
+    <pre class="msg" id="shMsg"></pre>
+    <div class="actions">
+      <button type="button" class="btn btn-blue" id="shMsgr" style="flex:1">Send on Messenger</button>
+      <a class="btn" id="shSms" href="#">Send by text</a>
+    </div>
+    <div class="toast" id="toast"></div>
+    <button type="button" class="btn btn-sm" id="shClose" style="margin-top:8px">Keep editing</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var PAGE_ID='100063638780791', PHONE='09171586498';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ------------------------------------------------------------------
+   BIKE TEMPLATES (placeholder side views, facing right, viewBox 1000x600)
+   panels = the areas the decal is printed on (clip area)
+   body   = non-decal parts drawn on top/below
+   Replace these paths with the shop's real templates when available.
+------------------------------------------------------------------- */
+var SHAPES={
+ click:{
+  wheels:[[250,470,86,'mag'],[778,470,86,'mag']],
+  under:[
+   ['M300 455 L470 420 L480 455 L320 478 Z','#26262c'],                 // swingarm / engine
+   ['M140 410 C150 395 300 398 345 412 L340 440 C280 450 170 448 140 432 Z','#9ca3af'], // muffler
+   ['M140 410 L120 418 L122 430 L140 432 Z','#52525b'],
+   ['M720 250 L700 470 L716 472 L742 250 Z','#3f3f46'],                  // fork
+  ],
+  panels:[
+   'M64 296 L118 262 L478 252 C506 286 506 344 494 392 L380 394 C350 360 300 348 236 352 L120 346 C86 336 66 320 64 296 Z',
+   'M612 398 C622 320 650 248 696 182 L772 166 C810 196 846 238 868 292 L858 324 C820 330 784 344 760 372 L716 420 L640 420 Z',
+   'M708 386 Q790 340 884 384 L876 402 Q790 362 716 402 Z'
+  ],
+  over:[
+   ['M120 262 C200 236 360 226 482 238 L478 256 L118 266 Z','#141416'],  // seat
+   ['M486 392 L640 392 L640 420 L480 420 Z','#202024'],                 // floorboard
+   ['M64 296 L96 286 L112 304 L74 316 Z','#ff2d3d'],                     // tail light
+   ['M812 228 L860 280 L846 292 L800 244 Z','#e5e7eb'],                  // headlight
+   ['M690 182 L788 160 L800 174 L700 196 Z','#1c1c20'],                 // handlebar cover
+   ['M708 168 L700 120 M786 158 L800 110','none','#52525b',6],            // mirrors
+  ],
+  name:{x:316,y:318,w:270,rot:-3},
+  num:{x:742,y:300,r:42},
+  tag:{x:122,y:336},
+ },
+ aerox:{
+  wheels:[[250,470,92,'mag'],[786,470,92,'mag']],
+  under:[
+   ['M300 455 L478 418 L488 456 L320 482 Z','#26262c'],
+   ['M130 402 C150 380 310 386 352 404 L346 438 C280 450 160 446 128 428 Z','#71717a'],
+   ['M724 250 L706 470 L724 472 L748 250 Z','#3f3f46'],
+  ],
+  panels:[
+   'M52 244 L132 252 L470 248 C500 270 512 300 510 336 L500 392 L392 392 C356 356 300 344 236 350 L136 344 C96 320 66 284 52 244 Z',
+   'M510 336 C540 300 590 292 640 300 C660 250 690 206 716 178 L784 166 C820 198 856 244 880 300 L868 330 C828 334 792 348 768 374 L722 424 L560 420 C540 400 524 372 510 336 Z',
+   'M714 384 Q796 334 892 382 L882 402 Q796 358 722 404 Z'
+  ],
+  over:[
+   ['M132 252 C180 226 260 216 330 226 L360 214 C410 206 452 214 476 230 L470 250 L132 256 Z','#141416'],
+   ['M52 244 L92 246 L104 264 L66 266 Z','#ff2d3d'],
+   ['M826 232 L878 290 L862 302 L814 250 Z','#e5e7eb'],
+   ['M708 178 L796 162 L806 178 L716 194 Z','#1c1c20'],
+   ['M716 168 L704 118 M790 160 L806 110','none','#52525b',6],
+  ],
+  name:{x:320,y:310,w:280,rot:-4},
+  num:{x:752,y:306,r:42},
+  tag:{x:118,y:328},
+ },
+ nmax:{
+  wheels:[[226,474,84,'mag'],[806,474,84,'mag']],
+  under:[
+   ['M276 456 L470 424 L480 460 L300 482 Z','#26262c'],
+   ['M110 410 C130 392 290 396 330 412 L324 442 C260 452 140 450 108 434 Z','#71717a'],
+   ['M752 230 L734 474 L752 476 L776 230 Z','#3f3f46'],
+  ],
+  panels:[
+   'M46 300 L100 262 L520 246 C552 270 560 316 548 366 L536 400 L372 400 C340 364 284 352 216 356 L108 350 C70 340 48 324 46 300 Z',
+   'M548 366 C574 330 610 320 660 322 C672 262 700 210 736 172 L808 150 C846 186 878 236 900 296 L888 330 C850 334 816 350 794 378 L748 426 L560 424 Z',
+   'M738 388 Q818 342 912 386 L902 406 Q818 364 746 408 Z'
+  ],
+  over:[
+   ['M100 262 C150 234 240 226 300 232 L330 222 C400 212 470 218 524 236 L520 252 L100 266 Z','#141416'],
+   ['M46 300 L84 284 L100 302 L58 318 Z','#ff2d3d'],
+   ['M846 220 L898 282 L882 294 L834 238 Z','#e5e7eb'],
+   ['M736 172 L760 96 L800 92 L808 150 Z','#cbd5e180'],               // windscreen
+   ['M722 170 L820 146 L828 162 L730 186 Z','#1c1c20'],
+   ['M740 160 L730 112 M818 146 L836 100','none','#52525b',6],
+  ],
+  name:{x:330,y:318,w:300,rot:-2},
+  num:{x:778,y:300,r:42},
+  tag:{x:112,y:336},
+ },
+ smash:{
+  wheels:[[240,470,90,'spoke'],[790,470,90,'spoke']],
+  under:[
+   ['M420 372 L560 370 L580 440 L470 466 L400 440 Z','#3f3f46'],      // engine
+   ['M440 392 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0','#71717a'],
+   ['M250 470 L440 430 L446 444 L254 484 Z','#26262c'],               // swingarm
+   ['M150 420 C190 402 360 410 420 430 L414 450 C340 448 200 452 148 440 Z','#9ca3af'],
+   ['M716 236 L782 470 L798 466 L736 232 Z','#a1a1aa'],               // fork
+   ['M520 330 C560 300 620 250 690 214 L700 232 C640 262 580 316 540 352 Z','#18181b'], // frame spine
+  ],
+  panels:[
+   'M70 300 L130 276 L470 270 C484 290 486 316 474 340 L230 352 C170 352 116 340 86 326 C74 318 70 310 70 300 Z',
+   'M540 352 C590 300 650 250 696 196 L760 176 C792 204 818 244 830 290 L820 314 C780 316 742 300 716 290 C680 300 640 330 612 370 L560 372 Z',
+   'M720 392 Q790 352 868 392 L860 408 Q790 372 728 408 Z'
+  ],
+  over:[
+   ['M130 276 C200 252 360 244 474 256 L470 274 L130 280 Z','#141416'],
+   ['M70 300 L104 290 L114 306 L80 318 Z','#ff2d3d'],
+   ['M770 194 L826 222 L820 254 L770 236 Z','#e5e7eb'],
+   ['M690 196 L776 178 L786 192 L700 210 Z','#1c1c20'],
+   ['M706 184 L696 134 M770 178 L786 128','none','#52525b',6],
+  ],
+  name:{x:310,y:310,w:270,rot:-3},
+  num:{x:730,y:262,r:34},
+  tag:{x:126,y:318},
+ }
+};
+
+var MODELS=[
+ {id:'click125',name:'Honda Click 125',shape:'click',versions:['V1','V2','V3']},
+ {id:'click150',name:'Honda Click 150',shape:'click',versions:['V1','V2','V3']},
+ {id:'aerox',name:'Yamaha Aerox 155',shape:'aerox',versions:['V1','V2']},
+ {id:'nmax',name:'Yamaha NMAX 155',shape:'nmax',versions:['V1','V2']},
+ {id:'smash',name:'Suzuki Smash 115',shape:'smash',versions:['Standard']}
+];
+var STYLES=[{id:'blade',name:'Blade'},{id:'speed',name:'Speed lines'},{id:'split',name:'Split'},{id:'chevron',name:'Chevron'},{id:'clean',name:'Clean'}];
+var GRADS=[{id:'h',name:'Gradient ↔'},{id:'v',name:'Gradient ↕'},{id:'d',name:'Gradient ↘'},{id:'solid',name:'Solid'}];
+var FONTS=[['Anton','Anton'],['Bebas Neue','Bebas'],['Racing Sans One','Racing'],['Russo One','Russo'],['Black Ops One','Army'],['Permanent Marker','Marker']];
+var FINISH=['Glossy','Matte','Chrome accents'];
+var PRESETS=[
+ {n:'Red Fury',c1:'#e11d2e',c2:'#2b0306',a1:'#ffffff',a2:'#111111'},
+ {n:'Ocean Blue',c1:'#0a7cff',c2:'#031a3d',a1:'#ffffff',a2:'#00e1ff'},
+ {n:'Toxic Lime',c1:'#a3e635',c2:'#0b0f05',a1:'#111111',a2:'#ffffff'},
+ {n:'Sunset',c1:'#ff8a00',c2:'#e5006a',a1:'#ffffff',a2:'#2b0040'},
+ {n:'Stealth',c1:'#2a2a30',c2:'#050505',a1:'#e11d2e',a2:'#9ca3af'},
+ {n:'Candy Pink',c1:'#ff4fb3',c2:'#7c3aed',a1:'#ffffff',a2:'#111111'},
+ {n:'Gold Rush',c1:'#facc15',c2:'#111111',a1:'#ffffff',a2:'#b45309'},
+ {n:'Ice White',c1:'#ffffff',c2:'#9ca3af',a1:'#0a7cff',a2:'#e11d2e'}
+];
+var QUICK=['#e11d2e','#ff8a00','#facc15','#a3e635','#16a34a','#00e1ff','#0a7cff','#7c3aed','#ff4fb3','#ffffff','#9ca3af','#111111'];
+
+var DEF={m:'click125',v:'V3',st:'blade',g:'d',c1:'#e11d2e',c2:'#2b0306',a1:'#ffffff',a2:'#111111',fi:'Glossy',nm:'YOUR NAME',f:'Anton',num:'46',tc:'#ffffff',to:'#111111',nc:'#111111',nb:'#ffffff',br:1,side:'L'};
+var S=Object.assign({},DEF);
+try{var h=location.hash.match(/d=([^&]+)/);if(h)Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/'))))))}catch(e){}
+
+function model(){return MODELS.filter(function(m){return m.id===S.m})[0]||MODELS[0]}
+
+/* ---------------- SVG building ---------------- */
+function wheel(w){
+  var x=w[0],y=w[1],r=w[2],s='';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#0b0b0c"/>';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r-8)+'" fill="none" stroke="#1f1f23" stroke-width="3"/>';
+  var rr=r*0.62;
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="#2a2a30" stroke="#52525b" stroke-width="3"/>';
+  if(w[3]==='spoke'){
+    for(var i=0;i<18;i++){var a=i*Math.PI/9;s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+Math.cos(a)*rr)+'" y2="'+(y+Math.sin(a)*rr)+'" stroke="#a1a1aa" stroke-width="1.5"/>'}
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+(rr-4)+'" fill="none" stroke="#a1a1aa" stroke-width="3"/>';
+  }else{
+    for(var j=0;j<5;j++){var b=j*2*Math.PI/5-Math.PI/2;s+='<path d="M'+x+' '+y+' L'+(x+Math.cos(b-0.12)*(rr-6))+' '+(y+Math.sin(b-0.12)*(rr-6))+' L'+(x+Math.cos(b+0.12)*(rr-6))+' '+(y+Math.sin(b+0.12)*(rr-6))+' Z" fill="#71717a"/>'}
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+(rr*0.32)+'" fill="#3f3f46"/>';
+  }
+  s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#d4d4d8"/>';
+  return s;
+}
+function parts(list){
+  return list.map(function(p){
+    if(p[1]==='none')return '<path d="'+p[0]+'" fill="none" stroke="'+p[2]+'" stroke-width="'+p[3]+'" stroke-linecap="round"/>';
+    return '<path d="'+p[0]+'" fill="'+p[1]+'"/>';
+  }).join('');
+}
+function gradDef(){
+  var c=S.g, xy={h:'x1="0" y1="0" x2="1" y2="0"',v:'x1="0" y1="0" x2="0" y2="1"',d:'x1="0" y1="0" x2="1" y2="1"'}[c]||'x1="0" y1="0" x2="1" y2="0"';
+  var c2=c==='solid'?S.c1:S.c2;
+  return '<linearGradient id="base" gradientUnits="objectBoundingBox" '+xy+'><stop offset="0" stop-color="'+c2+'"/><stop offset=".55" stop-color="'+S.c1+'"/><stop offset="1" stop-color="'+S.c1+'"/></linearGradient>';
+}
+function pattern(){
+  var a1=S.a1,a2=S.a2;
+  switch(S.st){
+   case 'blade': return '<path d="M0 410 L520 300 L1000 150 L1000 205 L540 340 L0 450 Z" fill="'+a1+'"/>'+
+     '<path d="M0 460 L560 350 L1000 220 L1000 245 L570 372 L0 480 Z" fill="'+a2+'"/>'+
+     '<path d="M600 0 L760 0 L640 600 L560 600 Z" fill="'+a2+'" opacity=".55"/>';
+   case 'speed': var s='';for(var i=0;i<6;i++){var y=250+i*26;s+='<rect x="'+(i*40)+'" y="'+y+'" width="'+(1000-i*90)+'" height="'+(i%2?6:12)+'" fill="'+(i%2?a2:a1)+'" transform="skewX(-20)"/>'}return s;
+   case 'split': return '<path d="M0 330 L1000 250 L1000 600 L0 600 Z" fill="'+a2+'"/><path d="M0 322 L1000 242 L1000 258 L0 338 Z" fill="'+a1+'"/>';
+   case 'chevron': return '<path d="M80 260 L160 260 L240 330 L160 400 L80 400 L160 330 Z" fill="'+a1+'"/><path d="M200 260 L250 260 L330 330 L250 400 L200 400 L280 330 Z" fill="'+a2+'"/>'+
+     '<path d="M640 200 L700 200 L780 300 L700 400 L640 400 L720 300 Z" fill="'+a1+'"/>';
+   default: return '<rect x="0" y="380" width="1000" height="8" fill="'+a1+'"/>';
+  }
+}
+function build(forExport){
+  var sh=SHAPES[model().shape], flip=S.side==='R';
+  var mir=flip?' transform="translate(1000,0) scale(-1,1)"':'';
+  var font="'"+S.f+"',Anton,Impact,sans-serif";
+  var out='';
+  out+='<defs>'+gradDef()+
+    '<clipPath id="clipP">'+sh.panels.map(function(d){return '<path d="'+d+'"'+mir+'/>'}).join('')+'</clipPath>'+
+    '<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="'+(S.fi==='Matte'?'0.04':'0.28')+'"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+    '</defs>';
+  if(forExport)out+='<rect width="1000" height="600" fill="#141418"/>';
+  out+='<ellipse cx="510" cy="562" rx="440" ry="22" fill="url(#shadow)"/>';
+  // bike (mirrored for right side)
+  out+='<g'+mir+'>'+parts(sh.under)+sh.wheels.map(wheel).join('')+'</g>';
+  // decal layer
+  var bb=bbox(sh.panels);
+  out+='<g clip-path="url(#clipP)">';
+  out+='<g'+mir+'><rect x="'+bb[0]+'" y="'+bb[1]+'" width="'+(bb[2]-bb[0])+'" height="'+(bb[3]-bb[1])+'" fill="url(#base)"/>'+pattern()+'</g>';
+  // name text (never mirrored, position mirrored)
+  var n=sh.name, nx=flip?1000-n.x:n.x, rot=flip?-n.rot:n.rot;
+  if(S.nm){
+    out+='<text id="nameT" x="'+nx+'" y="'+n.y+'" text-anchor="middle" dominant-baseline="middle" transform="rotate('+rot+' '+nx+' '+n.y+')" font-family="'+esc(font)+'" font-size="60" fill="'+S.tc+'" stroke="'+S.to+'" stroke-width="7" stroke-linejoin="round" paint-order="stroke" style="paint-order:stroke">'+esc(S.nm.toUpperCase())+'</text>';
+  }
+  if(S.br){var t=sh.tag,tx=flip?1000-t.x:t.x;out+='<text x="'+tx+'" y="'+t.y+'" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-style="italic" font-size="15" letter-spacing="1" fill="'+S.a1+'" opacity=".9">DECALBOYZ</text>'}
+  out+='<g'+mir+'><rect x="0" y="0" width="1000" height="600" fill="url(#gloss)"/></g>';
+  out+='</g>';
+  // panel outlines (subtle, for shape)
+  out+='<g'+mir+' fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2">'+sh.panels.map(function(d){return '<path d="'+d+'"/>'}).join('')+'</g>';
+  // race number plate
+  if(S.num){
+    var m=sh.num,mx=flip?1000-m.x:m.x;
+    out+='<g><circle cx="'+mx+'" cy="'+m.y+'" r="'+m.r+'" fill="'+S.nb+'" stroke="'+S.nc+'" stroke-width="4"/>'+
+      '<text x="'+mx+'" y="'+(m.y+2)+'" text-anchor="middle" dominant-baseline="middle" font-family="'+esc(font)+'" font-size="'+(S.num.length>2?m.r*0.95:m.r*1.25)+'" fill="'+S.nc+'">'+esc(S.num)+'</text></g>';
+  }
+  out+='<g'+mir+'>'+parts(sh.over)+'</g>';
+  return out;
+}
+function bbox(paths){
+  var xs=[],ys=[];paths.forEach(function(d){var n=d.match(/-?\d+(\.\d+)?/g).map(Number);for(var i=0;i+1<n.length;i+=2){xs.push(n[i]);ys.push(n[i+1])}});
+  return [Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys)];
+}
+function fitName(svg){
+  var t=svg.querySelector('#nameT');if(!t)return;
+  var w=SHAPES[model().shape].name.w, fs=60;
+  try{var len=t.getComputedTextLength();if(len>0){fs=Math.max(22,Math.min(58,60*w/len));t.setAttribute('font-size',fs.toFixed(1));t.setAttribute('stroke-width',(fs/9).toFixed(1))}}catch(e){}
+}
+function render(){
+  var svg=$('art');svg.innerHTML=build(false);fitName(svg);
+  $('mLabel').innerHTML=esc(model().name)+'<small>'+esc(S.v)+'</small>';
+  try{history.replaceState(null,'','#d='+code())}catch(e){}
+}
+function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(S)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+
+/* ---------------- Controls ---------------- */
+function thumb(shape){
+  var sh=SHAPES[shape];
+  return '<svg viewBox="30 150 900 420"><g fill="#e11d2e">'+sh.panels.map(function(d){return '<path d="'+d+'"/>'}).join('')+'</g>'+
+    sh.wheels.map(function(w){return '<circle cx="'+w[0]+'" cy="'+w[1]+'" r="'+w[2]+'" fill="#3f3f46"/>'}).join('')+'</svg>';
+}
+function drawBikes(){
+  $('bikes').innerHTML=MODELS.map(function(m){
+    return '<button type="button" class="bike'+(m.id===S.m?' on':'')+'" data-id="'+m.id+'">'+thumb(m.shape)+esc(m.name.replace(/^(Honda|Yamaha|Suzuki) /,''))+'<small>'+esc(m.name.split(' ')[0])+'</small></button>';
+  }).join('');
+  var vs=model().versions; if(vs.indexOf(S.v)<0)S.v=vs[vs.length-1];
+  $('ver').innerHTML=vs.map(function(v){return '<option'+(v===S.v?' selected':'')+'>'+esc(v)+'</option>'}).join('');
+}
+function chips(el,list,key){
+  el.innerHTML=list.map(function(x){var id=x.id||x,nm=x.name||x;return '<button type="button" class="chip'+(S[key]===id?' on':'')+'" data-v="'+esc(id)+'">'+esc(nm)+'</button>'}).join('');
+}
+function syncInputs(){
+  ['c1','c2','a1','a2','tc','to','nc','nb'].forEach(function(k){$(k).value=S[k]});
+  $('nm').value=S.nm;$('num').value=S.num;$('brand').checked=!!S.br;
+  $('font').innerHTML=FONTS.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===S.f?' selected':'')+' style="font-family:\''+f[0]+'\'">'+f[1]+'</option>'}).join('');
+  $('c2wrap').hidden=S.g==='solid';
+  drawBikes();chips($('styles'),STYLES,'st');chips($('grads'),GRADS,'g');chips($('finish'),FINISH,'fi');
+  [].forEach.call($('sideSeg').children,function(b){b.classList.toggle('on',b.dataset.v===S.side)});
+}
+$('presets').innerHTML=PRESETS.map(function(p,i){return '<button type="button" class="preset" data-i="'+i+'"><span style="background:linear-gradient(135deg,'+p.c2+','+p.c1+' 55%,'+p.a1+' 56%,'+p.a1+' 66%,'+p.a2+' 67%)"></span><b>'+esc(p.n)+'</b></button>'}).join('');
+$('quickSw').innerHTML='<span style="font-size:12px;color:var(--muted);align-self:center;margin-right:4px">Tap a color, then tap a box above:</span>'+QUICK.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'}).join('');
+
+var lastPick='c1';
+function on(id,ev,fn){$(id).addEventListener(ev,fn)}
+['c1','c2','a1','a2','tc','to','nc','nb'].forEach(function(k){
+  on(k,'input',function(){S[k]=this.value;render()});
+  on(k,'focus',function(){lastPick=k});on(k,'click',function(){lastPick=k});
+});
+on('quickSw','click',function(e){var b=e.target.closest('button');if(!b)return;S[lastPick]=b.dataset.c;syncInputs();render()});
+on('nm','input',function(){S.nm=this.value;render()});
+on('num','input',function(){this.value=this.value.replace(/\D/g,'');S.num=this.value;render()});
+on('font','change',function(){S.f=this.value;render()});
+on('brand','change',function(){S.br=this.checked?1:0;render()});
+on('ver','change',function(){S.v=this.value;render()});
+on('swap','click',function(){var t=S.c1;S.c1=S.c2;S.c2=t;syncInputs();render()});
+on('bikes','click',function(e){var b=e.target.closest('.bike');if(!b)return;S.m=b.dataset.id;S.v='';syncInputs();render()});
+function chipH(el,key){on(el,'click',function(e){var b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.v;syncInputs();render()})}
+chipH('styles','st');chipH('grads','g');chipH('finish','fi');
+on('presets','click',function(e){var b=e.target.closest('.preset');if(!b)return;var p=PRESETS[b.dataset.i];S.c1=p.c1;S.c2=p.c2;S.a1=p.a1;S.a2=p.a2;syncInputs();render()});
+on('sideSeg','click',function(e){var b=e.target.closest('button');if(!b)return;S.side=b.dataset.v;syncInputs();render()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+
+/* ---------------- Export PNG (fonts embedded) ---------------- */
+var fontCssCache=null;
+function fontFaceCss(){
+  if(fontCssCache)return Promise.resolve(fontCssCache);
+  var fam=[S.f,'Anton'].filter(function(v,i,a){return a.indexOf(v)===i});
+  var url='https://fonts.googleapis.com/css2?'+fam.map(function(f){return 'family='+encodeURIComponent(f).replace(/%20/g,'+')}).join('&')+'&display=swap';
+  return fetch(url).then(function(r){return r.text()}).then(function(css){
+    var urls=css.match(/url\([^)]+\)/g)||[];
+    return Promise.all(urls.map(function(u){var src=u.slice(4,-1).replace(/["']/g,'');return fetch(src).then(function(r){return r.blob()}).then(function(b){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res([u,fr.result])};fr.readAsDataURL(b)})})}))
+      .then(function(pairs){pairs.forEach(function(p){css=css.split(p[0]).join('url('+p[1]+')')});return css});
+  }).catch(function(){return ''});
+}
+function toPng(){
+  return fontFaceCss().then(function(css){
+    var tmp=document.createElementNS(NS,'svg');tmp.setAttribute('viewBox','0 0 1000 600');tmp.setAttribute('width','2000');tmp.setAttribute('height','1200');
+    tmp.style.position='absolute';tmp.style.left='-9999px';document.body.appendChild(tmp);
+    tmp.innerHTML=build(true);fitName(tmp);
+    // footer label on export
+    var lab='<text x="24" y="40" font-family="Anton,Impact,sans-serif" font-size="26" fill="#fff">'+esc(model().name+' '+S.v)+' · '+(S.side==='R'?'RIGHT':'LEFT')+' SIDE</text>'+
+      '<text x="976" y="40" text-anchor="end" font-family="Anton,Impact,sans-serif" font-style="italic" font-size="26" fill="#e11d2e">DECALBOYZ</text>'+
+      '<text x="24" y="586" font-family="Arial,sans-serif" font-size="14" fill="#a1a1aa">Design code: '+code().slice(0,10)+' · decalboyz.github.io/designer.html</text>';
+    tmp.insertAdjacentHTML('beforeend',lab);
+    if(css)tmp.insertAdjacentHTML('afterbegin','<style>'+css+'</style>');
+    tmp.setAttribute('xmlns',NS);tmp.removeAttribute('style');
+    var xml=new XMLSerializer().serializeToString(tmp);tmp.remove();
+    return new Promise(function(res,rej){
+      var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=2000;c.height=1200;var x=c.getContext('2d');x.drawImage(img,0,0,2000,1200);res(c.toDataURL('image/png'))};
+      img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+    });
+  });
+}
+function fname(){return 'Decalboyz-'+model().name.replace(/\s+/g,'-')+'-'+(S.nm||'design').replace(/[^A-Za-z0-9]+/g,'')+'.png'}
+on('dlBtn','click',function(){var b=this;b.textContent='Saving…';toPng().then(function(u){var a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();b.textContent='Save image'},function(){b.textContent='Save image'})});
+
+/* ---------------- Send ---------------- */
+var msg='';
+function link(){return 'https://decalboyz.github.io/designer.html#d='+code()}
+on('sendBtn','click',function(){
+  var nm=$('cName').value.trim(),ph=$('cPhone').value.replace(/\D/g,'');
+  var ok=nm&&ph.length>=10;$('err').hidden=ok;if(!ok){(nm?$('cPhone'):$('cName')).focus();return}
+  var fontName=(FONTS.filter(function(f){return f[0]===S.f})[0]||[0,S.f])[1];
+  var L=['DECAL DESIGN ORDER (from website)',
+    'Name: '+nm,'Mobile: '+$('cPhone').value.trim(),
+    'Bike: '+model().name+' '+S.v+($('cColor').value.trim()?' ('+$('cColor').value.trim()+')':''),
+    'Style: '+(STYLES.filter(function(s){return s.id===S.st})[0].name)+', '+(S.g==='solid'?'solid '+S.c1:'gradient '+S.c1+' → '+S.c2),
+    'Stripes: '+S.a1+' / '+S.a2+' · Finish: '+S.fi,
+    'Text: '+(S.nm?'"'+S.nm.toUpperCase()+'" ('+fontName+' font, '+S.tc+' with '+S.to+' outline)':'none'),
+    'Race number: '+(S.num?S.num+' ('+S.nc+' on '+S.nb+')':'none')];
+  if($('cDate').value)L.push('Preferred install date: '+$('cDate').value);
+  if($('cNotes').value.trim())L.push('Notes: '+$('cNotes').value.trim());
+  L.push('','Open my design: '+link());
+  msg=L.join('\n');
+  $('shMsg').textContent=msg;$('toast').textContent='';
+  $('shSms').href='sms:'+PHONE+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg);
+  $('shImg').removeAttribute('src');$('shSave').removeAttribute('href');$('shSave').textContent='Preparing image…';
+  $('sheet').classList.add('open');
+  toPng().then(function(u){$('shImg').src=u;$('shSave').href=u;$('shSave').download=fname();$('shSave').textContent='⬇ Save image'},function(){$('shSave').textContent='Image not available';});
+});
+function copy(){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(msg);
+  var ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove();return Promise.resolve();
+}
+on('shCopy','click',function(){copy().then(function(){$('toast').textContent='Copied! Paste it in Messenger or a text to 0917-158-6498.'})});
+on('shMsgr','click',function(){
+  var c=copy();var w=window.open('https://m.me/'+PAGE_ID+'?text='+encodeURIComponent(msg),'_blank');
+  c.then(function(){$('toast').textContent='Message copied. Paste it in Messenger, attach your saved image, and tap send.'});
+  if(!w)location.href='https://m.me/'+PAGE_ID;
+});
+on('shClose','click',function(){$('sheet').classList.remove('open')});
+on('sheet','click',function(e){if(e.target.id==='sheet')$('sheet').classList.remove('open')});
+
+syncInputs();render();
+})();
+</script>
+</body>
+</html>
