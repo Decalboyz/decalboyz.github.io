@@ -62,7 +62,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-colo
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .bikes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .bike{border:1.5px solid var(--line);background:#111114;border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--text);font:600 13px Inter,sans-serif}
-.bike svg{width:100%;height:46px;display:block;margin-bottom:4px}
+.bike svg{width:100%;height:64px;display:block;margin-bottom:6px}
+.bike img{width:100%;height:64px;object-fit:cover;display:block;margin-bottom:6px;border-radius:8px;background:#ccc}
 .bike small{display:block;color:var(--muted);font-weight:500;font-size:11px}
 .bike.on{border-color:var(--red);background:#e11d2e1a}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -345,8 +346,8 @@ var SHAPES={
 };
 
 var MODELS=[
- {id:'click125',name:'Honda Click 125',shape:'click',versions:['V1','V2','V3']},
- {id:'click150',name:'Honda Click 150',shape:'click',versions:['V1','V2','V3']},
+ {id:'click125',name:'Honda Click 125',shape:'click',photo:'img/kits/click-v3-bike.jpg',versions:['V1','V2','V3']},
+ {id:'click150',name:'Honda Click 150',shape:'click',photo:'img/kits/click-v3-bike.jpg',versions:['V1','V2','V3']},
  {id:'aerox',name:'Yamaha Aerox 155',shape:'aerox',versions:['V1','V2']},
  {id:'nmax',name:'Yamaha NMAX 155',shape:'nmax',versions:['V1','V2']},
  {id:'smash',name:'Suzuki Smash 115',shape:'smash',versions:['Standard']}
@@ -552,7 +553,7 @@ function thumb(shape){
 }
 function drawBikes(){
   $('bikes').innerHTML=MODELS.map(function(m){
-    return '<button type="button" class="bike'+(m.id===S.m?' on':'')+'" data-id="'+m.id+'">'+thumb(m.shape)+esc(m.name.replace(/^(Honda|Yamaha|Suzuki) /,''))+'<small>'+esc(m.name.split(' ')[0])+(Object.keys(KITS).some(function(k){return k.indexOf(m.id+'|')===0})?' · <b style="color:#ff3b4a">Real kit</b>':'')+'</small></button>';
+    return '<button type="button" class="bike'+(m.id===S.m?' on':'')+'" data-id="'+m.id+'">'+(m.photo?'<img src="'+m.photo+'" alt="'+esc(m.name)+'" loading="lazy">':thumb(m.shape))+esc(m.name.replace(/^(Honda|Yamaha|Suzuki) /,''))+'<small>'+esc(m.name.split(' ')[0])+(Object.keys(KITS).some(function(k){return k.indexOf(m.id+'|')===0})?' · <b style="color:#ff3b4a">Real kit</b>':'')+'</small></button>';
   }).join('');
   var vs=model().versions; if(vs.indexOf(S.v)<0)S.v=vs[vs.length-1];
   $('ver').innerHTML=vs.map(function(v){return '<option'+(v===S.v?' selected':'')+'>'+esc(v)+'</option>'}).join('');
