@@ -61,6 +61,8 @@ nav .in{max-width:1240px;margin:0 auto;padding:0 16px;height:58px;display:flex;a
  .sticky .btn{padding:10px 16px;font-size:14px}
 }
 .zoom{display:none;border:1px solid var(--line);background:#0d0d0f;color:#fff;border-radius:999px;padding:5px 11px;font:600 12px Inter,sans-serif;cursor:pointer}
+.mlabel .price{display:inline-block;margin-left:8px;background:#e11d2e;color:#fff;font:700 12px Inter,sans-serif;letter-spacing:0;padding:3px 8px;border-radius:999px;vertical-align:middle}
+.kitprice{font-size:15px;color:#fff;margin-bottom:8px}.kitprice b{font-family:Anton,Impact,sans-serif;font-size:24px;color:#ff3b4a;letter-spacing:.5px;margin-right:4px}
 .kitnote{background:#e11d2e1a;border:1px solid #e11d2e55;border-radius:10px;padding:9px 12px;font-size:13px;color:#fecaca;margin-bottom:10px}
 .note{color:var(--muted);font-size:12px;padding:6px 6px 0}
 
@@ -153,6 +155,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 
       <div class="panel">
         <h3><i>2</i>Pick a style</h3>
+        <div class="kitprice" id="kitPrice" hidden></div>
         <div class="kitnote" id="kitNote" hidden>Real Decalboyz kit. Pick a color combo or set your own colors below.</div>
         <div class="chips" id="styles"></div>
         <label class="l">Quick color combos</label>
@@ -476,14 +479,14 @@ function fitName(svg){
   try{var len=t.getComputedTextLength();if(len>0){fs=Math.max(22,Math.min(58,60*w/len));t.setAttribute('font-size',fs.toFixed(1));t.setAttribute('stroke-width',(fs/9).toFixed(1))}}catch(e){}
 }
 /* ---------------- REAL KIT (recolor of the shop's kit image) ---------------- */
-var CLICKV3=[{src:'img/kits/click-v3.jpg',name:'Honda Click V3 Decal Kit',label:'Design 1 · Click',hue:0},
-             {src:'img/kits/click-v3-pink.jpg',name:'Honda Click V3 Decal Kit (Vario style)',label:'Design 2 · Vario style',hue:0.91},
-             {src:'img/kits/click-v3-aqua.jpg',name:'Honda Click V3 Decal Kit (Click 160 style)',label:'Design 3 · Click 160 style',hue:0.5}];
+var CLICKV3=[{src:'img/kits/click-v3.jpg',name:'Honda Click V3 Decal Kit',label:'Design 1 · Click',hue:0,price:600},
+             {src:'img/kits/click-v3-pink.jpg',name:'Honda Click V3 Decal Kit (Vario style)',label:'Design 2 · Vario style',hue:0.91,price:600},
+             {src:'img/kits/click-v3-aqua.jpg',name:'Honda Click V3 Decal Kit (Click 160 style)',label:'Design 3 · Click 160 style',hue:0.5,price:600}];
 var KITS={'click125|V3':CLICKV3,
           'click150|V3':CLICKV3,
-          'aerox|V2':{src:'img/kits/aerox-v2.jpg',name:'Yamaha Aerox V2 UV Print Sticker Set',hue:'red',grey:false,
+          'aerox|V2':{src:'img/kits/aerox-v2.jpg',name:'Yamaha Aerox V2 UV Print Sticker Set',hue:'red',grey:false,price:600,
                       mask:[[68,330,1075,1240],[68,155,955,330]]},
-          'nmax|V1':{src:'img/kits/nmax-v1.jpg',name:'Yamaha NMAX V1 UV Print Decals',hue:0.91}};
+          'nmax|V1':{src:'img/kits/nmax-v1.jpg',name:'Yamaha NMAX V1 UV Print Decals',hue:0.91,price:700}};
 var KIT={key:'',img:null,W:0,H:0,base:null,aw:null,gw:null,val:null,ready:false};
 var EXTRA=230;
 function kitList(){var k=KITS[S.m+'|'+S.v];return k?(Array.isArray(k)?k:[k]):[]}
@@ -565,7 +568,8 @@ function render(){
   $('baseLbl').textContent=k?'Main color (the colored parts of the kit)':'Base colors';
   if(k){loadKit(k);drawKit()}
   var svg=$('art');svg.innerHTML=build(false);fitName(svg);
-  $('mLabel').innerHTML=esc(model().name)+'<small>'+esc(S.v)+'</small>';
+  $('mLabel').innerHTML=esc(model().name)+'<small>'+esc(S.v)+'</small>'+(kit()&&kit().price?'<span class="price">₱'+kit().price+'</span>':'');
+  $('kitPrice').innerHTML=kit()&&kit().price?'<b>₱'+kit().price+'</b> · Free shipping':'';$('kitPrice').hidden=!(kit()&&kit().price);
   try{history.replaceState(null,'','#d='+code())}catch(e){}
 }
 function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(S)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -668,7 +672,7 @@ on('sendBtn','click',function(){
     'Name: '+nm,'Mobile: '+$('cPhone').value.trim(),
     'Bike: '+model().name+' '+S.v+($('cColor').value.trim()?' ('+$('cColor').value.trim()+')':''),
     (kit()?'Kit: '+kit().name+', main color ':'Style: '+(STYLES.filter(function(s){return s.id===S.st})[0].name)+', ')+(S.g==='solid'?'solid '+S.c1:'gradient '+S.c1+' → '+S.c2)+(kit()?' · grey parts: '+(S.gy||'original'):''),
-    (kit()?'Finish: ':'Stripes: '+S.a1+' / '+S.a2+' · Finish: ')+S.fi,
+    (kit()&&kit().price?'Price: ₱'+kit().price+' (free shipping)\n':'')+(kit()?'Finish: ':'Stripes: '+S.a1+' / '+S.a2+' · Finish: ')+S.fi,
     'Text: '+(S.nm?'"'+S.nm.toUpperCase()+'" ('+fontName+' font, '+S.tc+' with '+S.to+' outline)':'none'),
     'Race number: '+(S.num?S.num+' ('+S.nc+' on '+S.nb+')':'none')];
   if($('cDate').value)L.push('Preferred install date: '+$('cDate').value);
