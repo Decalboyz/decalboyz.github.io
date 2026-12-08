@@ -148,9 +148,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
       <div class="panel">
         <h3><i>1</i>Choose your bike</h3>
         <div class="bikes" id="bikes"></div>
+        <div id="kdWrap" hidden><label class="l" id="kdLbl">Pick a design</label><div class="bikes" id="kd"></div></div>
         <label class="l" for="ver">Version</label>
         <select id="ver"></select>
-        <div id="kdWrap" hidden><label class="l" for="kd">Kit design</label><select id="kd"></select></div>
       </div>
 
       <div class="panel">
@@ -479,9 +479,9 @@ function fitName(svg){
   try{var len=t.getComputedTextLength();if(len>0){fs=Math.max(22,Math.min(58,60*w/len));t.setAttribute('font-size',fs.toFixed(1));t.setAttribute('stroke-width',(fs/9).toFixed(1))}}catch(e){}
 }
 /* ---------------- REAL KIT (recolor of the shop's kit image) ---------------- */
-var CLICKV3=[{src:'img/kits/click-v3.jpg',name:'Honda Click V3 Decal Kit',label:'Design 1 · Click',hue:0,price:600},
-             {src:'img/kits/click-v3-pink.jpg',name:'Honda Click V3 Decal Kit (Vario style)',label:'Design 2 · Vario style',hue:0.91,price:600},
-             {src:'img/kits/click-v3-aqua.jpg',name:'Honda Click V3 Decal Kit (Click 160 style)',label:'Design 3 · Click 160 style',hue:0.5,price:600}];
+var CLICKV3=[{src:'img/kits/click-v3.jpg',name:'Honda Click V3 Decal Kit',label:'Design 1 · Click',card:'img/kits/click-v3-card.jpg',color:'#d90307',hue:0,price:600},
+             {src:'img/kits/click-v3-pink.jpg',name:'Honda Click V3 Decal Kit (Vario style)',label:'Design 2 · Vario style',card:'img/kits/click-v3-pink-card.jpg',color:'#f21588',hue:0.91,price:600},
+             {src:'img/kits/click-v3-aqua.jpg',name:'Honda Click V3 Decal Kit (Click 160 style)',label:'Design 3 · Click 160 style',card:'img/kits/click-v3-aqua-card.jpg',color:'#06f7e4',hue:0.5,price:600}];
 var KITS={'click125|V3':CLICKV3,
           'click150|V3':CLICKV3,
           'aerox|V2':{src:'img/kits/aerox-v2.jpg',name:'Yamaha Aerox V2 UV Print Sticker Set',hue:'red',grey:false,price:600,
@@ -582,10 +582,10 @@ function thumb(shape){
 }
 function drawBikes(){
   $('bikes').innerHTML=MODELS.map(function(m){
-    return '<button type="button" class="bike'+(m.id===S.m?' on':'')+'" data-id="'+m.id+'">'+(m.photo?'<img src="'+m.photo+'" alt="'+esc(m.name)+'" loading="lazy">':thumb(m.shape))+esc(m.name.replace(/^(Honda|Yamaha|Suzuki) /,''))+'<small>'+esc(m.name.split(' ')[0])+(Object.keys(KITS).some(function(k){return k.indexOf(m.id+'|')===0})?' · <b style="color:#ff3b4a">Real kit</b>':'')+'</small></button>';
+    return '<button type="button" class="bike'+(m.id===S.m?' on':'')+'" data-id="'+m.id+'">'+(m.photo?'<img src="'+m.photo+'" alt="'+esc(m.name)+'" loading="lazy">':thumb(m.shape))+esc(m.name.replace(/^(Honda|Yamaha|Suzuki) /,''))+'<small>'+esc(m.name.split(' ')[0])+(Object.keys(KITS).some(function(k){return k.indexOf(m.id+'|')===0})?' · <b style="color:#ff3b4a">'+(function(){var n=Math.max.apply(null,Object.keys(KITS).filter(function(k){return k.indexOf(m.id+'|')===0}).map(function(k){return Array.isArray(KITS[k])?KITS[k].length:1}));return n>1?n+' designs':'Real kit'})()+'</b>':'')+'</small></button>';
   }).join('');
   var vs=model().versions; if(vs.indexOf(S.v)<0){var kv=vs.filter(function(v){return KITS[S.m+'|'+v]});S.v=kv.length?kv[kv.length-1]:vs[vs.length-1]}
-  var kl=kitList();$('kdWrap').hidden=kl.length<2;$('kd').innerHTML=kl.map(function(k,i){return '<option value="'+i+'"'+(i===(S.kd||0)?' selected':'')+'>'+esc(k.label||k.name)+'</option>'}).join('');
+  var kl=kitList();$('kdWrap').hidden=kl.length<2;$('kdLbl').textContent='Pick a design ('+kl.length+' designs)';$('kd').innerHTML=kl.map(function(k,i){return '<button type="button" class="bike'+(i===(S.kd||0)?' on':'')+'" data-i="'+i+'">'+(k.card?'<img src="'+k.card+'" alt="'+esc(k.label||k.name)+'" loading="lazy">':'')+esc((k.label||k.name).split(' · ')[1]||k.label||k.name)+'<small>'+esc((k.label||'').split(' · ')[0])+(k.price?' · ₱'+k.price:'')+'</small></button>'}).join('');
   $('ver').innerHTML=vs.map(function(v){return '<option'+(v===S.v?' selected':'')+'>'+esc(v)+'</option>'}).join('');
 }
 function chips(el,list,key){
@@ -615,7 +615,7 @@ on('num','input',function(){this.value=this.value.replace(/\D/g,'');S.num=this.v
 on('font','change',function(){S.f=this.value;render()});
 on('brand','change',function(){S.br=this.checked?1:0;render()});
 on('ver','change',function(){S.v=this.value;S.kd=0;syncInputs();render()});
-on('kd','change',function(){S.kd=+this.value;render()});
+on('kd','click',function(e){var b=e.target.closest('.bike');if(!b)return;S.kd=+b.dataset.i;var k=kit();if(k&&k.color){S.c1=k.color;S.g='solid'}syncInputs();render();if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})});
 on('swap','click',function(){var t=S.c1;S.c1=S.c2;S.c2=t;syncInputs();render()});
 on('bikes','click',function(e){var b=e.target.closest('.bike');if(!b)return;S.m=b.dataset.id;S.v='';S.kd=0;syncInputs();render()});
 function chipH(el,key){on(el,'click',function(e){var b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.v;syncInputs();render()})}
