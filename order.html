@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Your Decal Kit | Decalboyz Lipa Batangas</title>
+<meta name="description" content="Design your own motorcycle decals online. Pick your bike, change the colors, gradient, name and race number, see a live preview, then send it to Decalboyz Lipa.">
+<meta property="og:title" content="Design Your Own Decals | Decalboyz">
+<meta property="og:description" content="Pick your bike, choose your colors, name and race number, and see it live. Stick it. Style it. Ride it.">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d2e'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='36' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontCss" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Black+Ops+One&family=Permanent+Marker&family=Racing+Sans+One&family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--bg2:#151519;--card:#1b1b20;--line:#2a2a31;--text:#f4f4f5;--muted:#a1a1aa;--red:#e11d2e;--red2:#ff3b4a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+nav{position:sticky;top:0;z-index:40;background:#0d0d0fe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;text-decoration:none;font-style:italic;text-transform:uppercase}
+.logo span{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;color:#fff;background:#ffffff14}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red)}.btn-red:hover{background:var(--red2)}
+.btn-blue{background:#0a7cff}
+.btn-ghost{border-color:#ffffff40;background:transparent}
+.btn-sm{padding:8px 14px;font-size:13px}
+.head{margin:8px 0 18px}
+.head .k{color:var(--red2);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+.head h1{font-size:clamp(30px,5vw,46px);margin-top:4px}
+.head p{color:var(--muted);max-width:640px;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.panel h3 i{font-style:normal;background:var(--red);color:#fff;font:800 12px Inter,sans-serif;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+label.l{display:block;font-size:13px;font-weight:600;color:#d4d4d8;margin:10px 0 6px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #33333b;background:#0f0f12;color:var(--text);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price{background:#0f0f12;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price b{font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--red2);font-weight:400;white-space:nowrap}
+.price small{color:var(--muted);font-size:12px;display:block}
+.err{color:#ff7b8a;font-size:13px;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sheet{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px}
+.sheet.open{display:flex}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet .card{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.sheet p{color:var(--muted);font-size:14px}
+.sheet img{width:100%;border-radius:12px;margin:12px 0;background:#111}
+.toast{color:#86efac;font-size:13px;min-height:18px;margin-top:8px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px;color:#d4d4d8}
+.steps span{background:#0f0f12;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 16px 90px;text-align:center}
+.page{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.dimg{width:100%;border-radius:12px;background:#111;display:block}
+.spec{list-style:none;margin-top:10px;font-size:14px;color:#d4d4d8}
+.spec li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.tot{margin-top:12px;font-size:15px}.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .free{color:#86efac;font-weight:700}
+.tot .big{font-size:18px;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.tot .big b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--red2)}
+.edit{display:inline-block;margin-top:10px;font-size:13px;color:var(--red2)}
+.req{color:var(--red2)}
+.msg{white-space:pre-wrap;background:#0f0f12;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;color:#d4d4d8;max-height:180px;overflow:auto;margin-top:10px}
+.empty{text-align:center;padding:40px 16px}
+body.inshop nav,body.inshop footer{display:none!important}
+</style>
+</head>
+<body>
+<script>if(window.self!==window.top)document.body.classList.add("inshop")</script>
+<nav><div class="in">
+  <a class="logo" href="./">Decal<span>boyz</span></a>
+  <a class="btn btn-ghost btn-sm" id="backTop" href="designer.html">← Back to designer</a>
+</div></nav>
+
+<div class="page">
+  <div class="head">
+    <div class="k">Decal Designer · Order</div>
+    <h1>Order your decal kit</h1>
+    <p>Check your design, fill in your delivery details, then send the order to us.</p>
+  </div>
+
+  <div class="panel empty" id="empty" hidden>
+    <h3 style="justify-content:center">No design yet</h3>
+    <p style="color:var(--muted);margin:8px 0 14px">Make your design first, then tap "Order now".</p>
+    <a class="btn btn-red" href="designer.html">Open the designer</a>
+  </div>
+
+  <div class="grid" id="main">
+    <div class="panel">
+      <h3><i>1</i>Your design</h3>
+      <img class="dimg" id="dImg" alt="Your decal design" hidden>
+      <div id="dTitle" style="font-weight:800;margin-top:10px"></div>
+      <ul class="spec" id="dSpec"></ul>
+      <div class="tot" id="tot"></div>
+      <a class="edit" id="editLink" href="designer.html">✎ Change design</a>
+    </div>
+
+    <div class="panel">
+      <h3><i>2</i>Delivery details</h3>
+      <label class="l" for="fName">Full name <span class="req">*</span></label>
+      <input type="text" id="fName" autocomplete="name" placeholder="Juan Dela Cruz">
+      <label class="l" for="fPhone">Cellphone number <span class="req">*</span></label>
+      <input type="tel" id="fPhone" autocomplete="tel" placeholder="09XX XXX XXXX">
+      <label class="l" for="fStreet">House no. / Street / Subdivision <span class="req">*</span></label>
+      <input type="text" id="fStreet" autocomplete="address-line1">
+      <div class="row">
+        <div><label class="l" for="fBrgy">Barangay <span class="req">*</span></label><input type="text" id="fBrgy"></div>
+        <div><label class="l" for="fCity">City / Municipality <span class="req">*</span></label><input type="text" id="fCity" autocomplete="address-level2"></div>
+      </div>
+      <div class="row">
+        <div><label class="l" for="fProv">Province <span class="req">*</span></label><input type="text" id="fProv" autocomplete="address-level1"></div>
+        <div><label class="l" for="fZip">ZIP code</label><input type="text" id="fZip" inputmode="numeric" autocomplete="postal-code"></div>
+      </div>
+      <label class="l" for="fLand">Landmark</label>
+      <input type="text" id="fLand" placeholder="e.g. near the chapel, blue gate">
+      <label class="l" for="fNotes">Notes</label>
+      <textarea id="fNotes" rows="2" placeholder="Bike color, extra text, anything we should know"></textarea>
+      <div class="err" id="err" hidden></div>
+      <div class="actions"><button type="button" class="btn btn-red" id="placeBtn" style="flex:1">Place order</button></div>
+    </div>
+  </div>
+</div>
+
+<footer>Decalboyz · Lipa City, Batangas · Call / text <a href="tel:+639171586498">0917-158-6498</a> · Stick it. Style it. Ride it.</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="card">
+    <h3 id="shTitle">Send your order</h3>
+    <p>Last step so we receive your order with your exact design:</p>
+    <div class="steps"><span>1. Save the design image</span><span>2. Send the order on Messenger or text, with the image</span></div>
+    <div class="actions">
+      <a class="btn" id="shSave" download="Decalboyz-order.jpg">⬇ Save design image</a>
+      <button type="button" class="btn" id="shCopy">Copy order</button>
+    </div>
+    <pre class="msg" id="shMsg"></pre>
+    <div class="actions">
+      <button type="button" class="btn btn-blue" id="shMsgr" style="flex:1">Send on Messenger</button>
+      <a class="btn" id="shSms" href="#">Send by text</a>
+    </div>
+    <div class="toast" id="toast"></div>
+    <button type="button" class="btn btn-sm" id="shClose" style="margin-top:8px">Back</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var PAGE_ID='100063638780791', PHONE='09171586498';
+function $(id){return document.getElementById(id)}
+function on(id,ev,fn){$(id).addEventListener(ev,fn)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var hash=location.hash.indexOf('#d=')===0?location.hash.slice(3):'';
+var D=null;try{D=JSON.parse(localStorage.getItem('dz_order')||'null')}catch(e){}
+if(D&&hash&&D.link&&D.link.indexOf(hash)<0)D=null;
+if(!D&&hash)D={title:'Your saved design',kit:'',price:0,spec:[],link:'https://decalboyz.github.io/designer.html#d='+hash};
+if(!D){$('main').hidden=true;$('empty').hidden=false;return}
+var back='designer.html'+(hash?'#d='+hash:'');$('editLink').href=back;$('backTop').href=back;
+if(D.img){$('dImg').src=D.img;$('dImg').hidden=false}
+$('dTitle').textContent=D.kit||D.title;
+$('dSpec').innerHTML=D.spec.map(function(l){return '<li>'+esc(l)+'</li>'}).join('');
+function peso(n){return '₱'+n.toLocaleString('en-PH')}
+$('tot').innerHTML=D.price?
+  '<div><span>Decal kit</span><span>'+peso(D.price)+'</span></div><div><span>Shipping</span><span class="free">FREE</span></div><div class="big"><span>Total</span><b>'+peso(D.price)+'</b></div>':
+  '<div class="big"><span>Price</span><b style="font-size:20px">To be confirmed</b></div><div style="color:var(--muted);font-size:13px">Full printed decals ₱1,300 – ₱2,000, installation included. We will confirm the final price.</div>';
+// remember details on this phone
+var F=['fName','fPhone','fStreet','fBrgy','fCity','fProv','fZip','fLand'];
+try{var sv=JSON.parse(localStorage.getItem('dz_cust')||'{}');F.forEach(function(k){if(sv[k])$(k).value=sv[k]})}catch(e){}
+var msg='';
+on('placeBtn','click',function(){
+  var v={};F.concat('fNotes').forEach(function(k){v[k]=$(k).value.trim()});
+  var miss=[];if(!v.fName)miss.push('full name');if(v.fPhone.replace(/\D/g,'').length<10)miss.push('cellphone number');
+  if(!v.fStreet)miss.push('house no./street');if(!v.fBrgy)miss.push('barangay');if(!v.fCity)miss.push('city');if(!v.fProv)miss.push('province');
+  if(miss.length){$('err').textContent='Please enter your '+miss.join(', ')+'.';$('err').hidden=false;return}
+  $('err').hidden=true;
+  try{var o={};F.forEach(function(k){o[k]=v[k]});localStorage.setItem('dz_cust',JSON.stringify(o))}catch(e){}
+  var L=['DECAL KIT ORDER (website)','',
+    'Full name: '+v.fName,'Cellphone: '+v.fPhone,
+    'Address: '+[v.fStreet,'Brgy. '+v.fBrgy,v.fCity,v.fProv].join(', ')+(v.fZip?' '+v.fZip:'')];
+  if(v.fLand)L.push('Landmark: '+v.fLand);
+  L.push('','Item: '+(D.kit||D.title));L=L.concat(D.spec);
+  if(D.price)L.push('Price: '+peso(D.price),'Shipping: FREE','TOTAL: '+peso(D.price));else L.push('Price: to be confirmed');
+  if(v.fNotes)L.push('Notes: '+v.fNotes);
+  L.push('','My design: '+D.link);
+  msg=L.join('\n');
+  $('shMsg').textContent=msg;$('toast').textContent='';
+  $('shSms').href='sms:'+PHONE+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg);
+  if(D.img){$('shSave').href=D.img;$('shSave').download='Decalboyz-order-'+v.fName.replace(/[^A-Za-z0-9]+/g,'')+'.jpg';$('shSave').hidden=false}else $('shSave').hidden=true;
+  $('sheet').classList.add('open');
+});
+function copy(){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(msg).catch(function(){});
+  var ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove();return Promise.resolve();
+}
+on('shCopy','click',function(){copy().then(function(){$('toast').textContent='Copied! Paste it in Messenger or a text to 0917-158-6498.'})});
+on('shMsgr','click',function(){
+  var c=copy();var w=window.open('https://m.me/'+PAGE_ID+'?text='+encodeURIComponent(msg),'_blank');
+  c.then(function(){$('toast').textContent='Order copied. Paste it in Messenger, attach your saved design image, and tap send.'});
+  if(!w)location.href='https://m.me/'+PAGE_ID;
+});
+on('shClose','click',function(){$('sheet').classList.remove('open')});
+on('sheet','click',function(e){if(e.target.id==='sheet')$('sheet').classList.remove('open')});
+})();
+</script>
+</body>
+</html>
