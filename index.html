@@ -230,6 +230,16 @@ footer a{color:#d4d4d8}
 .status.closed i{background:var(--red2)}
 .hours .btn{width:100%;margin-top:18px}
 .addr{margin-top:14px;font-size:15px;color:#d4d4d8}
+/* holiday schedule */
+.holbar{background:linear-gradient(90deg,#7a0d16,#b3121c);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:10px 16px;line-height:1.45}
+.holbar a{color:#ffd77a;text-decoration:underline;margin-left:6px;white-space:nowrap}
+.holbox{margin-top:16px;border:1px solid #b3121c66;background:#b3121c14;border-radius:14px;padding:14px 16px}
+.holbox h4{margin:0 0 8px;font-size:15px}
+.holbox ul{list-style:none;margin:0;padding:0;font-size:14px}
+.holbox li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.holbox li:first-child{border-top:0}
+.holbox li b{white-space:nowrap}.holbox li.c span{color:#f87171;font-weight:700;text-align:right}.holbox li.o span{color:#4ade80;font-weight:700;text-align:right}
+.holwarn{color:#f87171;font-size:13px;font-weight:600;margin-top:6px;display:block}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoBodyShop","name":"Decalboyz","telephone":"+639171586498","address":{"@type":"PostalAddress","streetAddress":"561 MK Lina St., San Lorenzo Ville 2, San Sebastian","addressLocality":"Lipa City","addressRegion":"Batangas","addressCountry":"PH"},"openingHours":"Mo-Sa 09:00-17:00","sameAs":["https://www.facebook.com/profile.php?id=100063638780791"]}</script>
 </head>
@@ -249,6 +259,20 @@ footer a{color:#d4d4d8}
     </div>
   </div>
 </nav>
+<div class="holbar" id="holBar" hidden>🎄 Holiday schedule: we are closed Dec 23–27 and Dec 31–Jan 3. Open Dec 28–30. Regular hours resume Monday, Jan 4.<a href="#visit">See dates</a></div>
+<script>
+/* Holiday schedule 2026 (Ryan, 2026-12-09). Shown until the last date passes, then hides by itself. */
+window.DZ_HOL=[
+  {from:'2026-12-23',to:'2026-12-23',t:'Closed · Christmas party',closed:true},
+  {from:'2026-12-24',to:'2026-12-27',t:'Closed · Christmas break',closed:true},
+  {from:'2026-12-28',to:'2026-12-30',t:'Open · regular hours',closed:false},
+  {from:'2026-12-31',to:'2027-01-03',t:'Closed · New Year break',closed:true},
+  {from:'2027-01-04',to:'2027-01-04',t:'Back to regular hours',closed:false}
+];
+window.dzManilaDate=function(){var n=new Date(Date.now()+(480+new Date().getTimezoneOffset())*60000);return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+window.dzHolOf=function(d){for(var i=0;i<DZ_HOL.length;i++){var h=DZ_HOL[i];if(d&&d>=h.from&&d<=h.to)return h}return null};
+(function(){var t=dzManilaDate();if(DZ_HOL.some(function(h){return h.to>=t})&&t>='2026-12-01')document.getElementById('holBar').hidden=false})();
+</script>
 
 <header class="hero" id="top">
   <img src="img/hero.jpg" alt="Custom red and black splatter vinyl wrap on a sports sedan, done at Decalboyz Lipa" fetchpriority="high">
@@ -435,6 +459,7 @@ footer a{color:#d4d4d8}
         <table id="hoursTable"></table>
         <a class="btn btn-red" id="dirBtn" target="_blank" rel="noopener" href="#">Get directions</a>
         <p class="fine" id="hoursNote"></p>
+        <div class="holbox" id="holBox" hidden></div>
       </div>
     </div>
   </div>
@@ -494,7 +519,7 @@ footer a{color:#d4d4d8}
         <option>Not sure yet, need advice</option>
       </select>
       <div class="row">
-        <div><label for="date">Preferred drop-off date</label><input id="date" type="date"></div>
+        <div><label for="date">Preferred drop-off date</label><input id="date" type="date"><span class="holwarn" id="dateWarn" hidden></span></div>
         <div><label for="color">Color / finish <span class="opt">(optional)</span></label><input id="color" placeholder="e.g. Satin black"></div>
       </div>
       <label for="notes">Details <span class="opt">(optional)</span></label>
@@ -587,6 +612,7 @@ footer a{color:#d4d4d8}
   // min date = today
   var d=document.getElementById('date'), t=new Date();
   d.min=new Date(t.getTime()-t.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  d.addEventListener('input',function(){var w=document.getElementById('dateWarn'),H=window.dzHolOf&&dzHolOf(d.value);w.hidden=!(H&&H.closed);w.textContent=H&&H.closed?'We are closed on this day ('+H.t.replace(/^Closed · /,'')+'). Please pick another date.':''});
 
   // gallery + lightbox
   var G=[{"t": "img/g/01t.jpg", "f": "img/g/01.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/02t.jpg", "f": "img/g/02.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/03t.jpg", "f": "img/g/03.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/06t.jpg", "f": "img/g/06.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/08t.jpg", "f": "img/g/08.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/11t.jpg", "f": "img/g/11.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/12t.jpg", "f": "img/g/12.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/13t.jpg", "f": "img/g/13.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/15t.jpg", "f": "img/g/15.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/16t.jpg", "f": "img/g/16.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/17t.jpg", "f": "img/g/17.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/18t.jpg", "f": "img/g/18.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/21t.jpg", "f": "img/g/21.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/24t.jpg", "f": "img/g/24.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/25t.jpg", "f": "img/g/25.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/27t.jpg", "f": "img/g/27.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/29t.jpg", "f": "img/g/29.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/30t.jpg", "f": "img/g/30.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/32t.jpg", "f": "img/g/32.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/33t.jpg", "f": "img/g/33.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/34t.jpg", "f": "img/g/34.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/35t.jpg", "f": "img/g/35.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/38t.jpg", "f": "img/g/38.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/40t.jpg", "f": "img/g/40.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/41t.jpg", "f": "img/g/41.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/42t.jpg", "f": "img/g/42.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/43t.jpg", "f": "img/g/43.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/47t.jpg", "f": "img/g/47.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/52t.jpg", "f": "img/g/52.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/54t.jpg", "f": "img/g/54.jpg", "c": "moto", "a": "Motorcycle decals and wrap by Decalboyz"}, {"t": "img/g/23t.jpg", "f": "img/g/23.jpg", "c": "car", "a": "Car wrap and graphics by Decalboyz"}, {"t": "img/g/31t.jpg", "f": "img/g/31.jpg", "c": "car", "a": "Car wrap and graphics by Decalboyz"}, {"t": "img/g/36t.jpg", "f": "img/g/36.jpg", "c": "car", "a": "Car wrap and graphics by Decalboyz"}, {"t": "img/p_b00055aa.jpg", "f": "img/p_b00055aa.jpg", "c": "car", "a": "Front hood with custom red splatter design"}, {"t": "img/v_a0b1a13e.jpg", "f": "img/v_a0b1a13e.jpg", "c": "car", "a": "Side view of the splatter wrap"}, {"t": "img/v_7f8d8941.jpg", "f": "img/v_7f8d8941.jpg", "c": "car", "a": "Rear three-quarter view with graphic on quarter panel"}, {"t": "img/v_a97c77d7.jpg", "f": "img/v_a97c77d7.jpg", "c": "car", "a": "Front three-quarter view in the shop"}, {"t": "img/v_70cc635c.jpg", "f": "img/v_70cc635c.jpg", "c": "car", "a": "Door and window line detail"}, {"t": "img/v_e3f37b60.jpg", "f": "img/v_e3f37b60.jpg", "c": "car", "a": "Wrap in progress, red and black panels"}];
@@ -771,6 +797,13 @@ footer a{color:#d4d4d8}
       else {st.className='status closed';lab.textContent= mins<o ? 'Closed · opens '+fmtT(h.open) : 'Closed now'}
     } else if(h && h.closed){st.className='status closed';lab.textContent='Closed today'}
     $('hoursNote').textContent = I.hoursNote||'';
+    // holiday schedule
+    var td=dzManilaDate(), H=dzHolOf(td), up=DZ_HOL.filter(function(x){return x.to>=td});
+    if(H&&H.closed){st.className='status closed';lab.textContent='Closed today · '+H.t.replace(/^Closed · /,'')}
+    var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    function fd(s){var p=s.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]);return DN[x.getDay()]+' '+MN[x.getMonth()]+' '+x.getDate()}
+    var hb=$('holBox'); hb.hidden=!up.length;
+    hb.innerHTML=up.length?'<h4>🎄 Holiday schedule</h4><ul>'+up.map(function(x){return '<li class="'+(x.closed?'c':'o')+'"><b>'+esc(x.from===x.to?fd(x.from):fd(x.from)+' – '+fd(x.to))+'</b><span>'+esc(x.t)+'</span></li>'}).join('')+'</ul>':'';
   }
 
   /* ---------- Reviews ---------- */
