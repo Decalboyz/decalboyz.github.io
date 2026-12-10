@@ -464,10 +464,11 @@ function fitName(svg){
 }
 /* ---------------- REAL KIT (recolor of the shop's kit image) ---------------- */
 var CLICKV3={src:'img/kits/click-v3.jpg',name:'Honda Click V3 Decal Kit',label:'Design 1 · Click',card:'img/kits/click-v3-card.jpg',color:'#d90307',hue:0,price:600};
+var INITIALD={src:'img/kits/click-initiald.jpg',name:'Honda Click V3/V4 Initial D Transparent Decal Kit',label:'Design 2 · Initial D',card:'img/kits/click-initiald-card.jpg',color:'#e00000',hue:0,grey:false,price:600};
 var CLICK160=[{src:'img/kits/click-v3-pink.jpg',name:'Honda Click 160 Decal Kit (Pink Vario)',label:'Design 1 · Pink Vario',card:'img/kits/click-v3-pink-card.jpg',color:'#f21588',hue:0.91,price:600},
              {src:'img/kits/click-v3-aqua.jpg',name:'Honda Click 160 Decal Kit (Aqua)',label:'Design 2 · Aqua',card:'img/kits/click-v3-aqua-card.jpg',color:'#06f7e4',hue:0.5,price:600}];
-var KITS={'click125|V3':CLICKV3,
-          'click150|V3':CLICKV3,
+var KITS={'click125|V3':[CLICKV3,INITIALD],
+          'click150|V3':[CLICKV3,INITIALD],
           'click160|Standard':CLICK160,
           'aerox|V2':{src:'img/kits/aerox-v2.jpg',name:'Yamaha Aerox V2 UV Print Sticker Set',hue:'red',grey:false,price:600,
                       mask:[[68,330,1075,1240],[68,155,955,330]]},
