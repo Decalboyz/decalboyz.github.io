@@ -505,21 +505,21 @@ window.dzHolOf=function(d){for(var i=0;i<DZ_HOL.length;i++){var h=DZ_HOL[i];if(d
       </div>
       <label>Vehicle type</label>
       <div class="chips">
-        <label><input type="radio" name="vtype" value="Car" checked><span>Car</span></label>
+        <label><input type="radio" name="vtype" value="Motorcycle" checked><span>Motorcycle</span></label>
+        <label><input type="radio" name="vtype" value="Car"><span>Car</span></label>
         <label><input type="radio" name="vtype" value="SUV / Pickup / Van"><span>SUV / Pickup / Van</span></label>
-        <label><input type="radio" name="vtype" value="Motorcycle"><span>Motorcycle</span></label>
         <label><input type="radio" name="vtype" value="Other"><span>Other</span></label>
       </div>
       <div class="row">
-        <div><label for="vehicle">Make, model &amp; year</label><input id="vehicle" placeholder="e.g. Toyota Vios 2020" required></div>
+        <div><label for="vehicle">Make, model &amp; year</label><input id="vehicle" placeholder="e.g. Honda Click 125 V3" required></div>
         <div><label for="plate">Plate number <span class="opt">(optional)</span></label><input id="plate" autocomplete="off"></div>
       </div>
       <label for="service">Service</label>
       <select id="service">
+        <option>Motorcycle decals</option>
         <option>Full wrap (color change)</option>
         <option>Full wrap (custom printed design)</option>
         <option>Partial wrap / accents</option>
-        <option>Motorcycle decals</option>
         <option>Stickers / gadget skins</option>
         <option>Buy wrapping vinyl</option>
         <option>Warranty / repair</option>
@@ -653,6 +653,14 @@ window.dzHolOf=function(d){for(var i=0;i<DZ_HOL.length;i++){var h=DZ_HOL[i];if(d
   function v(id){return document.getElementById(id).value.trim()}
   function fmtDate(s){if(!s)return 'Flexible';var p=s.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);return dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
   var text='';
+  // vehicle type: switch example text and default service
+  var PH={'Motorcycle':'e.g. Honda Click 125 V3','Car':'e.g. Toyota Vios 2020','SUV / Pickup / Van':'e.g. Toyota Fortuner 2022','Other':'e.g. E-bike, helmet, tricycle'};
+  [].forEach.call(f.querySelectorAll('input[name=vtype]'),function(r){r.addEventListener('change',function(){
+    document.getElementById('vehicle').placeholder=PH[r.value]||'';
+    var so=document.getElementById('service');
+    if(r.value==='Motorcycle'&&/^Full wrap|^Partial/.test(so.value))so.value='Motorcycle decals';
+    else if((r.value==='Car'||r.value==='SUV / Pickup / Van')&&so.value==='Motorcycle decals')so.value='Full wrap (color change)';
+  })});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var ok=v('name')&&v('phone').replace(/\D/g,'').length>=10&&v('vehicle');
