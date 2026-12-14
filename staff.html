@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Decalboyz Staff</title>
+<meta property="og:title" content="Decalboyz Staff">
+<meta property="og:description" content="Upload photos & videos, and open the Decalboyz website.">
+<meta property="og:image" content="https://decalboyz.github.io/img/staff/share-staff.jpg">
+<meta property="og:url" content="https://decalboyz.github.io/staff.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/staff/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#17171a;--ink:#fff;--mute:#a8a8b0;--red:#d0141c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:28px 18px 6px;max-width:980px;margin:0 auto}
+.logo{font:400 clamp(40px,11vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:.5px;margin:0}
+.logo b{color:var(--red);font-weight:400}
+.sub{color:var(--mute);margin:6px 0 0}
+main{max-width:980px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2{font:700 14px/1 Inter,sans-serif;color:var(--mute);margin:14px 4px -6px;grid-column:1/-1}
+a.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:20px;overflow:hidden;border:2px solid #26262b}
+a.tile:active{transform:scale(.98)}
+a.tile:hover,a.tile:focus-visible{border-color:var(--red);outline:none}
+.pic{aspect-ratio:4/3;position:relative;background:#222}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.tag{position:absolute;bottom:12px;right:12px;background:var(--red);color:#fff;font:700 13px/1 Inter;padding:7px 10px;border-radius:99px}
+.lbl{display:flex;align-items:center;gap:12px;padding:16px 18px 18px;border-top:4px solid var(--red)}
+.lbl div{flex:1}
+.lbl strong{display:block;font:400 clamp(30px,8.5vw,40px)/1.05 Anton,Impact,sans-serif;letter-spacing:.3px}
+.lbl span{color:var(--mute);font-size:15px}
+.go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.go svg{width:24px;height:24px}
+footer{max-width:980px;margin:0 auto;padding:0 18px 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <p class="logo">DECAL<b>BOYZ</b> STAFF</p>
+  <p class="sub">Tap a picture to open. Tip: add this page to your Home Screen.</p>
+</header>
+<main id="m"></main>
+<footer>Log in to Upload with the shop staff Gmail. Questions? Ask Ryan.</footer>
+<script>
+{
+const T=[
+ ['Your work',[
+  ['admin.html','upload.jpg','UPLOAD PHOTOS & VIDEOS','Daily wrap photos and videos for Facebook. Also reviews, prices, hours, before/after.','Staff login']]],
+ ['Our website',[
+  ['./','website.jpg','DECALBOYZ WEBSITE','What customers see: services, prices, gallery, reviews.','Public'],
+  ['book.html','book.jpg','BOOKING PAGE','Send this link to customers who want a slot.','Public'],
+  ['designer.html','designer.jpg','DECAL DESIGNER','Customers design their own decals.','Public']]]
+];
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+document.getElementById('m').innerHTML=T.map(([h,l])=>'<h2>'+h+'</h2>'+l.map(([u,img,t,s,tag])=>
+ `<a class="tile" href="${u}"><div class="pic"><img src="img/staff/${img}" alt="" loading="lazy"><span class="tag">${tag}</span></div><div class="lbl"><div><strong>${t}</strong><span>${s}</span></div><span class="go">${arrow}</span></div></a>`).join('')).join('');
+}
+</script>
+</body>
+</html>
