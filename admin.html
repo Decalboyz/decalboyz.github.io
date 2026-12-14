@@ -42,11 +42,21 @@ td input{min-width:90px;padding:8px;font-size:15px}
 .center{text-align:center;padding:60px 16px}
 .day{display:grid;grid-template-columns:60px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px}
 .day input[type=checkbox]{width:22px;height:22px}
+.upick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:140px;margin-top:14px;border:2px dashed #3f3f46;border-radius:14px;background:#141418;text-align:center;padding:18px;cursor:pointer;font-size:16px;color:#fff}
+.upick b{font-size:20px}
+.uq{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.uq img,.uq video{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#222}
+.ubar{height:6px;background:#2a2a31;border-radius:3px;overflow:hidden;margin-top:4px}.ubar i{display:block;height:100%;width:0;background:var(--red)}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.uit{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.uit img,.uph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#222;color:#a1a1aa}
+.uit>div:last-child{padding:8px 10px}
 </style>
 <script>window.NEED_AUTH=true;</script>
 <script src="firebase-config.js"></script>
 <script src="fb.js"></script>
 <script src="defaults.js"></script>
+<script src="uploads.js"></script>
 </head>
 <body>
 <header><b>Decalboyz · Website Admin</b><span id="who" class="muted"></span></header>
@@ -55,7 +65,7 @@ td input{min-width:90px;padding:8px;font-size:15px}
 
 <script>
 (function(){
-  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, tab='rev';
+  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, auth, tab='up';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function toast(t,bad){var e=document.getElementById('toast');e.textContent=t;e.style.background=bad?'#b91c1c':'#15803d';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},2600)}
   function fail(e){console.warn(e);toast(e&&e.code==='permission-denied'?'Bawal: hindi admin ang account na ito':'May error: '+(e&&e.message||e),true)}
@@ -63,11 +73,13 @@ td input{min-width:90px;padding:8px;font-size:15px}
   window.dbReady.then(function(d){
     db=d;
     if(!db){app.innerHTML='<div class="card"><h2>Hindi pa naka-setup</h2><p class="muted">Kailangan munang ilagay ang Firebase settings sa <b>firebase-config.js</b>. Sabihin lang kay Claude.</p></div>';return}
-    var auth=firebase.auth(), prov=new firebase.auth.GoogleAuthProvider();
+    auth=firebase.auth(); var prov=new firebase.auth.GoogleAuthProvider();
     prov.setCustomParameters({prompt:'select_account'});
-    function signIn(){auth.signInWithPopup(prov).catch(function(e){if(/popup/.test(e.code)||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov);else fail(e)})}
+    prov.addScope(window.DZUploads.SCOPE);
+    auth.getRedirectResult().then(function(r){if(r&&r.credential)window.DZUploads.saveTok(r.credential)}).catch(function(){});
+    function signIn(){auth.signInWithPopup(prov).then(function(r){window.DZUploads.saveTok(r&&r.credential)}).catch(function(e){if(/popup/.test(e.code)||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov);else fail(e)})}
     auth.onAuthStateChanged(function(u){
-      if(!u){app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Mag-login gamit ang admin Gmail ng Decalboyz.</p><button class="btn-red" id="login">Login with Google</button></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
+      if(!u){app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Log in with your Decalboyz staff Gmail.</p><button class="btn-red" id="login">Login with Google</button></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
       document.getElementById('who').innerHTML=esc(u.email)+' · <a href="#" id="out" style="color:#a1a1aa">Logout</a>';
       document.getElementById('out').onclick=function(e){e.preventDefault();auth.signOut()};
       render();
@@ -75,10 +87,11 @@ td input{min-width:90px;padding:8px;font-size:15px}
   });
 
   function render(){
-    var T=[['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After']];
+    var T=[['up','📤 Content uploads'],['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After'],['staff','👥 Staff']];
     app.innerHTML='<div class="tabs">'+T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="pane"><p class="muted">Naglo-load…</p></div>';
     app.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
-    ({rev:reviews,price:prices,info:info,ba:beforeAfter})[tab](document.getElementById('pane'));
+    var ctx={db:db,auth:auth,esc:esc,toast:toast,fail:fail};
+    ({up:function(p){window.DZUploads.render(p,ctx)},rev:reviews,price:prices,info:info,ba:beforeAfter,staff:function(p){window.DZUploads.staff(p,ctx)}})[tab](document.getElementById('pane'));
   }
 
   /* Reviews */
