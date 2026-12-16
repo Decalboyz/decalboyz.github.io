@@ -107,6 +107,18 @@
     });
   }
 
+  // ---- zip files: opened in the browser, photos/videos inside are uploaded one by one ----
+  var MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',gif:'image/gif',mp4:'video/mp4',mov:'video/quicktime',m4v:'video/mp4',webm:'video/webm','3gp':'video/3gpp',avi:'video/x-msvideo',mkv:'video/x-matroska'};
+  function isZip(f){return /\.zip$/i.test(f.name)||/zip/.test(f.type)}
+  var jszip=null;
+  function loadZip(){return jszip||(jszip=new Promise(function(ok,bad){if(window.JSZip)return ok(window.JSZip);var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=function(){ok(window.JSZip)};s.onerror=function(){jszip=null;bad(new Error('No internet connection?'))};document.head.appendChild(s)}))}
+  function unzip(f){
+    return loadZip().then(function(Z){return Z.loadAsync(f)}).then(function(z){
+      var ents=[];z.forEach(function(path,e){var base=path.split('/').pop(),ext=(base.split('.').pop()||'').toLowerCase();if(!e.dir&&base[0]!=='.'&&path.indexOf('__MACOSX')<0&&MIME[ext])ents.push([e,base,MIME[ext]])});
+      return Promise.all(ents.map(function(x){return x[0].async('blob').then(function(b){return new File([b],x[1],{type:x[2]})})}));
+    });
+  }
+
   // ---- Content uploads tab ----
   function render(p,ctx){
     var esc=ctx.esc,picked=[],stage='after';
@@ -114,8 +126,8 @@
     p.innerHTML='<div class="card"><h2>Upload wrap photos &amp; videos</h2>'+
       '<p class="muted">Every morning Claude picks from these to make the Facebook video and picture.</p>'+
       '<label for="uWho">Your name</label><input id="uWho" list="uNames" value="'+esc(saved||NAMES[0])+'"><datalist id="uNames">'+NAMES.map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>'+
-      '<label class="upick" for="uFiles"><b>+ Add photos / videos</b><span class="muted">Tap to choose from your gallery. You can pick many at once.</span></label>'+
-      '<input id="uFiles" type="file" accept="image/*,video/*" multiple hidden>'+
+      '<label class="upick" for="uFiles"><b>+ Add photos / videos</b><span class="muted">Tap to choose from your gallery or files. You can pick many at once. A .zip file also works (it is opened on your phone).</span></label>'+
+      '<input id="uFiles" type="file" accept="image/*,video/*,.zip,application/zip,application/x-zip-compressed" multiple hidden>'+
       '<div id="uQ"></div>'+
       '<label>What does it show?</label><div class="row" id="uStage" style="margin-top:0">'+
         [['before','Before'],['progress','In progress'],['after','After / finished']].map(function(s){return '<button type="button" data-v="'+s[0]+'" class="'+(s[0]===stage?'on':'')+'">'+s[1]+'</button>'}).join('')+'</div>'+
@@ -128,15 +140,38 @@
         '<li>Take a BEFORE shot, then the same angle AFTER.</li>'+
         '<li>Avoid customer faces and readable plate numbers.</li>'+
         '<li>Big videos are made smaller on your phone first. This takes as long as the clip plays, so keep this page open.</li></ul></details>'+
+      '<div class="card"><h2>Or send a Google Drive link</h2><p class="muted">Photos or videos already in Google Drive? Paste the link of the folder or file. In Drive, tap Share and set it to “Anyone with the link”, or share it with Ryan.</p>'+
+      '<label for="uLink">Google Drive link</label><input id="uLink" type="url" inputmode="url" autocapitalize="off" placeholder="https://drive.google.com/drive/folders/...">'+
+      '<label for="uLinkNote">Note (optional)</label><input id="uLinkNote" placeholder="e.g. Aerox matte black, before and after">'+
+      '<button class="btn-red" id="uLinkGo" style="width:100%;padding:14px;margin-top:14px">Send link</button><p id="uLinkMsg" class="muted" style="margin-top:8px"></p></div>'+
       '<h2>Your recent uploads</h2><div id="uList" class="ugrid"><p class="muted">Tap “Show my uploads” to load them.</p></div><div class="row"><button id="uLoad">Show my uploads</button></div>';
     var $=function(id){return document.getElementById(id)};
     $('uStage').onclick=function(e){var b=e.target.closest('button');if(!b)return;stage=b.dataset.v;[].forEach.call($('uStage').children,function(x){x.classList.toggle('on',x===b)})};
     $('uFiles').onchange=function(e){
-      picked=[].slice.call(e.target.files);
+      var raw=[].slice.call(e.target.files);
+      if(!raw.some(isZip)){show(raw);return}
+      $('uQ').innerHTML='<p class="muted">Opening zip…</p>';$('uGo').disabled=true;
+      Promise.all(raw.map(function(f){return isZip(f)?unzip(f):[f]})).then(function(l){show([].concat.apply([],l))})
+        .catch(function(err){$('uQ').innerHTML='';$('uMsg').textContent='Could not open the zip: '+(err.message||err)});
+    };
+    function show(list){
+      picked=list.filter(function(f){return /^(image|video)\//.test(f.type)});
+      if(list.length&&!picked.length){$('uQ').innerHTML='';$('uMsg').textContent='No photos or videos found.';$('uGo').disabled=true;return}
       $('uQ').innerHTML=picked.map(function(f,i){var u=URL.createObjectURL(f),isV=/^video/.test(f.type);
         return '<div class="uq" id="uq'+i+'">'+(isV?'<video src="'+u+'#t=0.3" muted playsinline preload="metadata"></video>':'<img src="'+u+'" alt="">')+
           '<div><div>'+esc(f.name)+' · '+fmt(f.size)+(isV&&f.size>MAXB?' · will be made smaller':'')+'</div><div class="ubar"><i></i></div><div class="muted ust"></div></div></div>'}).join('');
-      $('uGo').disabled=!picked.length;$('uMsg').textContent='';
+      $('uGo').disabled=!picked.length;$('uMsg').textContent=picked.length<list.length?(list.length-picked.length)+' file(s) skipped (not a photo or video).':'';
+    }
+    $('uLinkGo').onclick=function(){
+      var url=$('uLink').value.trim(),by=$('uWho').value.trim()||'Staff',btn=this;
+      if(!/^https:\/\/(drive|docs)\.google\.com\//.test(url)){$('uLinkMsg').textContent='Please paste a Google Drive link (starts with https://drive.google.com/).';return}
+      btn.disabled=true;$('uLinkMsg').textContent='Saving…';var t=new Date();
+      getTok(ctx).then(function(tok){return folder(ctx,tok).then(function(fid){
+        var meta={kind:'drive-link',url:url,note:$('uLinkNote').value.trim(),by:by,uploaded:t.toISOString()};
+        var blob=new Blob([JSON.stringify(meta,null,1)],{type:'application/json'});
+        return upload(tok,blob,{name:today()+'_link_'+slug(by)+'_'+('0'+t.getHours()).slice(-2)+('0'+t.getMinutes()).slice(-2)+('0'+t.getSeconds()).slice(-2)+'.json',parents:[fid],description:JSON.stringify(meta)},function(){});
+      })}).then(function(){$('uLinkMsg').textContent='Link sent. Salamat!';$('uLink').value='';$('uLinkNote').value='';ctx.toast('Link sent!')})
+        .catch(function(e){$('uLinkMsg').textContent='Not sent: '+(e.message||e)}).then(function(){btn.disabled=false});
     };
     function setQ(i,pct,t){var q=$('uq'+i);if(!q)return;q.querySelector('.ubar i').style.width=Math.round(pct*100)+'%';if(t!=null)q.querySelector('.ust').textContent=t}
     $('uGo').onclick=function(){
