@@ -77,9 +77,16 @@ td input{min-width:90px;padding:8px;font-size:15px}
     prov.setCustomParameters({prompt:'select_account'});
     prov.addScope(window.DZUploads.SCOPE);
     auth.getRedirectResult().then(function(r){if(r&&r.credential)window.DZUploads.saveTok(r.credential)}).catch(function(){});
-    function signIn(){auth.signInWithPopup(prov).then(function(r){window.DZUploads.saveTok(r&&r.credential)}).catch(function(e){if(/popup/.test(e.code)||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov);else fail(e)})}
+    // Popup only: signInWithRedirect breaks on phones (login page is on firebaseapp.com, storage is partitioned).
+    var inApp=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent);
+    function openOut(){var u=location.href.replace(/^https:\/\//,'');return /Android/i.test(navigator.userAgent)?'intent://'+u+'#Intent;scheme=https;package=com.android.chrome;end':location.href}
+    function helpHtml(){return '<div class="card" style="text-align:left;margin-top:16px"><b>Hindi makapag-login dito?</b><p class="muted" style="margin-top:6px">Buksan ang link sa <b>Chrome</b> (o Safari sa iPhone), hindi sa loob ng Messenger o Facebook. Sa Messenger: pindutin ang ⋮ sa taas, tapos <b>Open in Chrome</b> / Open in browser.</p><div class="row"><a class="btn btn-red" href="'+openOut()+'" style="text-decoration:none">Open in Chrome</a></div></div>'}
+    function signIn(){auth.signInWithPopup(prov).then(function(r){window.DZUploads.saveTok(r&&r.credential)}).catch(function(e){
+      if(e&&e.code==='auth/popup-closed-by-user')return;
+      var h=document.getElementById('loginHelp');if(h)h.innerHTML=helpHtml();
+      toast(e&&/popup-blocked/.test(e.code)?'Popup blocked. Allow pop-ups, then try again.':'Login failed. Open this link in Chrome.',true)})}
     auth.onAuthStateChanged(function(u){
-      if(!u){app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Log in with your Decalboyz staff Gmail.</p><button class="btn-red" id="login">Login with Google</button></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
+      if(!u){app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Log in with your Decalboyz staff Gmail.</p><button class="btn-red" id="login">Login with Google</button><div id="loginHelp">'+(inApp?helpHtml():'')+'</div></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
       document.getElementById('who').innerHTML=esc(u.email)+' · <a href="#" id="out" style="color:#a1a1aa">Logout</a>';
       document.getElementById('out').onclick=function(e){e.preventDefault();auth.signOut()};
       render();
