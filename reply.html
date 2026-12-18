@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Booking reply · Decalboyz</title>
+<link rel="apple-touch-icon" href="img/staff/icon.png">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f5;color:#111;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:18px;margin:0 0 12px}
+#msg{white-space:pre-wrap;background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:16px;margin:0;font:inherit}
+#copy{position:fixed;left:16px;right:16px;bottom:16px;max-width:528px;margin:0 auto;display:block;width:calc(100% - 32px);
+ padding:16px;border:0;border-radius:14px;background:#d0141c;color:#fff;font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+#copy.ok{background:#15803d}
+</style>
+</head>
+<body>
+<main>
+<h1>Booking reply</h1>
+<pre id="msg">Hi sir/ma'am! Magpapa-schedule po ba kayo? 😊
+Pa-send lang po ng mga sumusunod:
+
+1. Full name:
+2. Address:
+3. Cellphone number:
+4. Klase ng sasakyan (motor o kotse):
+5. Brand / type ng unit:
+6. Model at year:
+7. Kulay ng unit ngayon:
+8. Preferred na kulay / design:
+9. Date of schedule:
+
+Para sa schedule:
+• 9:00 AM po ang start ng schedule.
+• Small to medium na motor: kaya po within the day.
+• Large na motor (hal. PCX, NMAX, ADV): inaabot po ng 2 days.
+• Kotse, full wrap: 2 to 3 days.
+• Kotse, portion by portion: 1 day.
+
+Salamat po! – Decalboyz</pre>
+</main>
+<button id="copy" type="button">Copy</button>
+<script>
+const b=document.getElementById('copy'),t=document.getElementById('msg').textContent;
+function done(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},2000)}
+function fallback(){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy');done()}catch(e){alert('Long-press the message to copy.')}a.remove()}
+b.onclick=()=>navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t).then(done,fallback):fallback();
+</script>
+</body>
+</html>
