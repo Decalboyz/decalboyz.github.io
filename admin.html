@@ -57,6 +57,7 @@ td input{min-width:90px;padding:8px;font-size:15px}
 <script src="fb.js"></script>
 <script src="defaults.js"></script>
 <script src="uploads.js"></script>
+<script src="kits.js"></script>
 </head>
 <body>
 <header><b>Decalboyz · Website Admin</b><span id="who" class="muted"></span></header>
@@ -65,7 +66,7 @@ td input{min-width:90px;padding:8px;font-size:15px}
 
 <script>
 (function(){
-  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, auth, tab='up';
+  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, auth, tab=location.hash==='#kits'?'kits':'up';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function toast(t,bad){var e=document.getElementById('toast');e.textContent=t;e.style.background=bad?'#b91c1c':'#15803d';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},2600)}
   function fail(e){console.warn(e);toast(e&&e.code==='permission-denied'?'Bawal: hindi admin ang account na ito':'May error: '+(e&&e.message||e),true)}
@@ -94,11 +95,11 @@ td input{min-width:90px;padding:8px;font-size:15px}
   });
 
   function render(){
-    var T=[['up','📤 Content uploads'],['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After'],['staff','👥 Staff']];
+    var T=[['up','📤 Content uploads'],['kits','🎨 Designer kits'],['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After'],['staff','👥 Staff']];
     app.innerHTML='<div class="tabs">'+T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="pane"><p class="muted">Naglo-load…</p></div>';
     app.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
     var ctx={db:db,auth:auth,esc:esc,toast:toast,fail:fail};
-    ({up:function(p){window.DZUploads.render(p,ctx)},rev:reviews,price:prices,info:info,ba:beforeAfter,staff:function(p){window.DZUploads.staff(p,ctx)}})[tab](document.getElementById('pane'));
+    ({up:function(p){window.DZUploads.render(p,ctx)},kits:function(p){window.DZKits.render(p,ctx)},rev:reviews,price:prices,info:info,ba:beforeAfter,staff:function(p){window.DZUploads.staff(p,ctx)}})[tab](document.getElementById('pane'));
   }
 
   /* Reviews */

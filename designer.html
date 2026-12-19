@@ -231,6 +231,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 
 <footer>Decalboyz · Lipa City, Batangas · Call / text <a href="tel:+639171586498">0917-158-6498</a> · Stick it. Style it. Ride it.</footer>
 
+<script src="firebase-config.js"></script>
+<script src="fb.js"></script>
 <script>
 (function(){
 var PAGE_ID='100063638780791', PHONE='09171586498';
@@ -679,6 +681,28 @@ function orderNow(){
 on('orderBtn','click',orderNow);
 on('stickyOrder','click',function(e){e.preventDefault();orderNow()});
 syncInputs();render();
+
+/* Designs uploaded by staff in admin.html (🎨 Designer kits) → Firestore site/kit_* */
+function addKits(l){
+  l.sort(function(a,b){return (a.order||0)-(b.order||0)});
+  l.forEach(function(d){
+    if(d.on===false||!d.img||!d.model)return;
+    var m=MODELS.filter(function(x){return x.id===d.model})[0],v=d.version||'Standard';
+    if(!m){m={id:d.model,name:d.modelName||d.model,shape:'click',photo:d.card||d.img,versions:[]};MODELS.push(m)}
+    if(m.versions.indexOf(v)<0)m.versions.push(v);
+    var key=d.model+'|'+v,cur=KITS[key];
+    cur=cur?(Array.isArray(cur)?cur.slice():[cur]):[];
+    cur.forEach(function(k,i){if(!k.label)k.label='Design '+(i+1)+' · Original';if(!k.card)k.card=k.src});
+    cur.push({src:d.img,card:d.card||d.img,name:d.name||((d.modelName||'')+' '+v+' Decal Kit'),label:'Design '+(cur.length+1)+' · '+(d.label||'New'),
+              color:d.color,hue:typeof d.hue==='number'?d.hue:0,grey:false,price:d.price||0});
+    KITS[key]=cur;
+  });
+  syncInputs();render();
+}
+if(window.dbReady)window.dbReady.then(function(db){
+  if(!db)return;
+  db.collection('site').where('type','==','kit').get().then(function(q){if(!q.empty)addKits(q.docs.map(function(d){return d.data()}))}).catch(function(e){console.warn('kits',e)});
+});
 })();
 </script>
 </body>
