@@ -743,7 +743,7 @@ window.dzHolOf=function(d){for(var i=0;i<DZ_HOL.length;i++){var h=DZ_HOL[i];if(d
   // "Get my exact quote" fills the booking form
   $('estBook').addEventListener('click', function(){
     var v=find(P.vehicles,sel.veh), s=find(P.services,sel.svc), f=find(P.finishes,sel.fin);
-    var vt = v && v.id==='moto' ? 'Motorcycle' : (v && (v.id==='suv'||v.id==='van') ? 'SUV / Pickup / Van' : 'Car');
+    var vt = v && v.id.indexOf('moto')===0 ? 'Motorcycle' : (v && (v.id==='suv'||v.id==='van') ? 'SUV / Pickup / Van' : 'Car');
     var r=document.querySelector('input[name=vtype][value="'+vt+'"]'); if(r) r.checked=true;
     var so=$('service'), want = s ? s.name : '';
     var opt=[].find.call(so.options,function(o){return o.text===want});
