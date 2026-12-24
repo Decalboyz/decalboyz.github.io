@@ -13,14 +13,19 @@ window.DZ_DEFAULTS = {
     ],
     // prices: {vehicleId: [from, to]} in pesos. A service only shows for the
     // vehicles listed in "for". Blank price = "Price on request".
-    // Ryan's prices 2026-12-19 (per model + average for other motorcycles).
+    // Ryan's prices 2026-12-19, updated 2026-12-24 (Click wrap, printed range, car parts). All are estimates; final price after actual check.
     services: [
       {id:'stock_decals', name:'Stock decals',          for:['moto'], prices:{moto:[800,1200]}},
       {id:'uv_stock',     name:'UV print stock decals', for:['moto'], prices:{moto:[1200,1500]}},
-      {id:'full_printed', name:'Printed decals',        for:['moto_click','moto_mio','moto'], prices:{moto_click:[2200,2200], moto_mio:[2200,2200], moto:[2200,2500]}},
-      {id:'full_wrap_m',  name:'Full wrapping',         for:['moto_click','moto_mio','moto_adv','moto_pcx','moto'], prices:{moto_click:[3500,3500], moto_mio:[3500,3500], moto_adv:[4500,6000], moto_pcx:[6000,7000], moto:[3500,6000]}},
+      {id:'full_printed', name:'Printed decals',        for:['moto_click','moto_mio','moto'], prices:{moto_click:[2200,2200], moto_mio:[2200,2200], moto:[2200,3000]}},
+      {id:'full_wrap_m',  name:'Full wrapping',         for:['moto_click','moto_mio','moto_adv','moto_pcx','moto'], prices:{moto_click:[3500,4500], moto_mio:[3500,3500], moto_adv:[4500,6000], moto_pcx:[6000,7000], moto:[3500,6000]}},
       {id:'full_wrap_in', name:'Full wrap incl. inner parts, heat guard & plate area', for:['moto_click'], prices:{moto_click:[5000,5500]}},
       {id:'parts_m',      name:'Parts by parts (e.g. left side only)', for:['moto_click','moto_mio','moto_adv','moto_pcx','moto'], prices:{}},
+      {id:'car_hood',     name:'Hood',                  for:['car','suv'], prices:{car:[2500,3500], suv:[2500,3500]}},
+      {id:'car_fender',   name:'Fender',                for:['car','suv'], prices:{car:[2000,3500], suv:[2000,3500]}},
+      {id:'car_pano',     name:'Panoramic black (roof)', for:['car','suv'], prices:{car:[2500,3500], suv:[2500,3500]}},
+      {id:'car_mirror',   name:'Side mirrors (left & right)', for:['car','suv'], prices:{car:[700,800], suv:[700,800]}},
+      {id:'car_panel',    name:'Other panels (we measure first)', for:['car','suv'], prices:{}},
       {id:'full_color',   name:'Full wrap (color change)',         for:['car','suv'], prices:{}},
       {id:'full_print',   name:'Full wrap (custom printed design)', for:['car','suv'], prices:{}},
       {id:'partial',      name:'Partial wrap (hood, roof, accents)', for:['car','suv'], prices:{}},
