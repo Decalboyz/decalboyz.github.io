@@ -176,7 +176,7 @@ $('dTitle').textContent=D.kit||D.title;
 $('dSpec').innerHTML=D.spec.map(function(l){return '<li>'+esc(l)+'</li>'}).join('');
 function peso(n){return '₱'+n.toLocaleString('en-PH')}
 $('tot').innerHTML=D.price?
-  '<div><span>Decal kit</span><span>'+peso(D.price)+'</span></div><div><span>Shipping</span>'+(D.ship==='tbc'?'<span>To be confirmed</span>':'<span class="free">FREE</span>')+'</div><div class="big"><span>'+(D.ship==='tbc'?'Total before shipping':'Total')+'</span><b>'+peso(D.price)+'</b></div>':
+  '<div><span>Decal kit</span><span>'+peso(D.price)+'</span></div><div><span>Shipping</span>'+(D.ship==='buyer'?'<span>Paid by customer</span>':'<span class="free">FREE</span>')+'</div><div class="big"><span>'+(D.ship==='buyer'?'Total before shipping':'Total')+'</span><b>'+peso(D.price)+'</b></div>':
   '<div class="big"><span>Price</span><b style="font-size:20px">To be confirmed</b></div><div style="color:var(--muted);font-size:13px">Full printed decals ₱1,300 – ₱2,000, installation included. We will confirm the final price.</div>';
 // remember details on this phone
 var F=['fName','fPhone','fStreet','fBrgy','fCity','fProv','fZip','fLand'];
@@ -194,7 +194,7 @@ on('placeBtn','click',function(){
     'Address: '+[v.fStreet,'Brgy. '+v.fBrgy,v.fCity,v.fProv].join(', ')+(v.fZip?' '+v.fZip:'')];
   if(v.fLand)L.push('Landmark: '+v.fLand);
   L.push('','Item: '+(D.kit||D.title));L=L.concat(D.spec);
-  if(D.price)L.push('Price: '+peso(D.price),D.ship==='tbc'?'Shipping: to be confirmed':'Shipping: FREE',(D.ship==='tbc'?'TOTAL before shipping: ':'TOTAL: ')+peso(D.price));else L.push('Price: to be confirmed');
+  if(D.price)L.push('Price: '+peso(D.price),D.ship==='buyer'?'Shipping: paid by customer':'Shipping: FREE',(D.ship==='buyer'?'TOTAL before shipping: ':'TOTAL: ')+peso(D.price));else L.push('Price: to be confirmed');
   if(v.fNotes)L.push('Notes: '+v.fNotes);
   L.push('','My design: '+D.link);
   msg=L.join('\n');
