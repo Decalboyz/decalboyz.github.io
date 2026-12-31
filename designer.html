@@ -473,9 +473,9 @@ var CLICK160=[{src:'img/kits/click-v3-pink.jpg',name:'Honda Click 160 Decal Kit 
 var ALPHA=[['Pink','pink','#f0127f'],['Blue','blue','#0a7cff'],['Red','red','#e11d2e'],['Lime','lime','#7ed321'],['Orange','orange','#ff7a00'],['Purple','purple','#8b2cf5'],['Yellow','yellow','#ffd400'],['Cyan','cyan','#00c8e6']].map(function(c){
   return {src:'img/kits/aerox-v3-alpha.jpg',name:'Yamaha Aerox V3 Alpha Turbo Indo UV Print Transparent Decals ('+c[0]+')',label:'Alpha Turbo · '+c[0],card:'img/kits/aerox-v3-alpha-'+c[1]+'-card.jpg',color:c[2],hue:0.92,grey:false,price:800,mask:[[0,150,1000,1000]]}});
 var SNIPER=[['Blue','blue','#0a14ff'],['Red','red','#eb1423'],['Yellow','yellow','#ffde00'],['Lime','lime','#8cf014'],['Orange','orange','#ff7800'],['Purple','purple','#8c28eb'],['Pink','pink','#ff1496'],['Cyan','cyan','#00cdf0']].map(function(c){
-  return {src:'img/kits/sniper-150.jpg',name:'Yamaha Sniper 150 V1 & V2 / MX King Decal Kit with Freebies ('+c[0]+')',label:'Design 1 · '+c[0],card:'img/kits/sniper-150-'+c[1]+'-card.jpg',color:c[2],hue:0.667,grey:false,price:700,ship:'tbc'}});
+  return {src:'img/kits/sniper-150.jpg',name:'Yamaha Sniper 150 V1 & V2 / MX King Decal Kit with Freebies ('+c[0]+')',label:'Design 1 · '+c[0],card:'img/kits/sniper-150-'+c[1]+'-card.jpg',color:c[2],hue:0.667,grey:false,price:700,ship:'buyer'}});
 var SNIPER2=[['Red','red','#ff0000'],['Blue','blue','#0a14ff'],['Yellow','yellow','#ffd600'],['Lime','lime','#78dc0a'],['Orange','orange','#ff7800'],['Purple','purple','#8c28eb'],['Pink','pink','#ff1496'],['Cyan','cyan','#00c3eb']].map(function(c){
-  return {src:'img/kits/sniper-150-d2.jpg',name:'Yamaha Sniper 150 V1 & V2 / MX King Decal Kit Design 2 with Freebies ('+c[0]+')',label:'Design 2 · '+c[0],card:'img/kits/sniper-150-d2-'+c[1]+'-card.jpg',color:c[2],hue:0,grey:false,price:700,ship:'tbc'}});
+  return {src:'img/kits/sniper-150-d2.jpg',name:'Yamaha Sniper 150 V1 & V2 / MX King Decal Kit Design 2 with Freebies ('+c[0]+')',label:'Design 2 · '+c[0],card:'img/kits/sniper-150-d2-'+c[1]+'-card.jpg',color:c[2],hue:0,grey:false,price:700,ship:'buyer'}});
 SNIPER=SNIPER.concat(SNIPER2);
 var KITS={'click125|V3':[CLICKV3,INITIALD],
           'click150|V3':[CLICKV3,INITIALD],
@@ -488,7 +488,7 @@ var KITS={'click125|V3':[CLICKV3,INITIALD],
           'nmax|V1':{src:'img/kits/nmax-v1.jpg',name:'Yamaha NMAX V1 UV Print Decals',hue:0.91,price:700}};
 var KIT={key:'',img:null,W:0,H:0,base:null,aw:null,gw:null,val:null,ready:false};
 var EXTRA=230;
-function shipTxt(k){return k&&k.ship==='tbc'?'Shipping fee to be confirmed':'Free shipping'}
+function shipTxt(k){return k&&k.ship==='buyer'?'Shipping fee paid by customer':'Free shipping'}
 function kitList(){var k=KITS[S.m+'|'+S.v];return k?(Array.isArray(k)?k:[k]):[]}
 function kit(){var l=kitList();return l.length?l[Math.min(S.kd||0,l.length-1)]:null}
 function hex(c){c=c.replace('#','');return [parseInt(c.substr(0,2),16),parseInt(c.substr(2,2),16),parseInt(c.substr(4,2),16)]}
