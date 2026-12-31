@@ -353,6 +353,7 @@ var MODELS=[
  {id:'click160',name:'Honda Click 160',shape:'click',photo:'img/kits/click-v3-aqua-card.jpg',versions:['Standard']},
  {id:'aerox',name:'Yamaha Aerox 155',shape:'aerox',photo:'img/kits/aerox-v3-card.jpg',versions:['V1','V2','V3']},
  {id:'nmax',name:'Yamaha NMAX 155',shape:'nmax',photo:'img/kits/nmax-v1-card.jpg',versions:['V1','V2']},
+ {id:'sniper150',name:'Yamaha Sniper 150',shape:'smash',photo:'img/kits/sniper-150-bike.jpg',versions:['V1','V2']},
  {id:'smash',name:'Suzuki Smash 115',shape:'smash',versions:['Standard']}
 ];
 var STYLES=[{id:'blade',name:'Blade'},{id:'speed',name:'Speed lines'},{id:'split',name:'Split'},{id:'chevron',name:'Chevron'},{id:'clean',name:'Clean'}];
@@ -471,15 +472,20 @@ var CLICK160=[{src:'img/kits/click-v3-pink.jpg',name:'Honda Click 160 Decal Kit 
              {src:'img/kits/click-v3-aqua.jpg',name:'Honda Click 160 Decal Kit (Aqua)',label:'Design 2 · Aqua',card:'img/kits/click-v3-aqua-card.jpg',color:'#06f7e4',hue:0.5,price:600}];
 var ALPHA=[['Pink','pink','#f0127f'],['Blue','blue','#0a7cff'],['Red','red','#e11d2e'],['Lime','lime','#7ed321'],['Orange','orange','#ff7a00'],['Purple','purple','#8b2cf5'],['Yellow','yellow','#ffd400'],['Cyan','cyan','#00c8e6']].map(function(c){
   return {src:'img/kits/aerox-v3-alpha.jpg',name:'Yamaha Aerox V3 Alpha Turbo Indo UV Print Transparent Decals ('+c[0]+')',label:'Alpha Turbo · '+c[0],card:'img/kits/aerox-v3-alpha-'+c[1]+'-card.jpg',color:c[2],hue:0.92,grey:false,price:800,mask:[[0,150,1000,1000]]}});
+var SNIPER=[['Blue','blue','#0a14ff'],['Red','red','#eb1423'],['Yellow','yellow','#ffde00'],['Lime','lime','#8cf014'],['Orange','orange','#ff7800'],['Purple','purple','#8c28eb'],['Pink','pink','#ff1496'],['Cyan','cyan','#00cdf0']].map(function(c){
+  return {src:'img/kits/sniper-150.jpg',name:'Yamaha Sniper 150 V1 & V2 / MX King Decal Kit with Freebies ('+c[0]+')',label:'Sniper 150 · '+c[0],card:'img/kits/sniper-150-'+c[1]+'-card.jpg',color:c[2],hue:0.667,grey:false,price:700,ship:'tbc'}});
 var KITS={'click125|V3':[CLICKV3,INITIALD],
           'click150|V3':[CLICKV3,INITIALD],
           'click160|Standard':CLICK160,
           'aerox|V2':{src:'img/kits/aerox-v2.jpg',name:'Yamaha Aerox V2 UV Print Sticker Set',hue:'red',grey:false,price:600,
                       mask:[[68,330,1075,1240],[68,155,955,330]]},
           'aerox|V3':[{src:'img/kits/aerox-v3.jpg',name:'Yamaha Aerox V3 Decal Kit',label:'Design 1 · Original',card:'img/kits/aerox-v3-card.jpg',color:'#00aeed',hue:0.555,grey:false,price:800}].concat(ALPHA),
+          'sniper150|V1':SNIPER,
+          'sniper150|V2':SNIPER,
           'nmax|V1':{src:'img/kits/nmax-v1.jpg',name:'Yamaha NMAX V1 UV Print Decals',hue:0.91,price:700}};
 var KIT={key:'',img:null,W:0,H:0,base:null,aw:null,gw:null,val:null,ready:false};
 var EXTRA=230;
+function shipTxt(k){return k&&k.ship==='tbc'?'Shipping fee to be confirmed':'Free shipping'}
 function kitList(){var k=KITS[S.m+'|'+S.v];return k?(Array.isArray(k)?k:[k]):[]}
 function kit(){var l=kitList();return l.length?l[Math.min(S.kd||0,l.length-1)]:null}
 function hex(c){c=c.replace('#','');return [parseInt(c.substr(0,2),16),parseInt(c.substr(2,2),16),parseInt(c.substr(4,2),16)]}
@@ -560,7 +566,7 @@ function render(){
   if(k){loadKit(k);drawKit()}
   var svg=$('art');svg.innerHTML=build(false);fitName(svg);
   $('mLabel').innerHTML=esc(model().name)+'<small>'+esc(S.v)+'</small>'+(kit()&&kit().price?'<span class="price">₱'+kit().price+'</span>':'');
-  $('kitPrice').innerHTML=kit()&&kit().price?'<b>₱'+kit().price+'</b> · Free shipping':'';$('kitPrice').hidden=!(kit()&&kit().price);
+  $('kitPrice').innerHTML=kit()&&kit().price?'<b>₱'+kit().price+'</b> · '+shipTxt(kit()):'';$('kitPrice').hidden=!(kit()&&kit().price);
   try{history.replaceState(null,'','#d='+code())}catch(e){}
 }
 function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(S)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -670,12 +676,12 @@ function specLines(){
     'Race number: '+(S.num?S.num+' ('+S.nc+' on '+S.nb+')':'none')];
 }
 function updOrder(){var k=kit();$('ordPrice').innerHTML=k&&k.price?
-  '<div>'+esc(k.name)+'<small>Free shipping · Price is per kit</small></div><b>₱'+k.price+'</b>':
+  '<div>'+esc(k.name)+'<small>'+shipTxt(k)+' · Price is per kit</small></div><b>₱'+k.price+'</b>':
   '<div>Full printed decals<small>Includes installation. Final price depends on your design.</small></div><b>₱1,300 – ₱2,000</b>'}
 var ordering=false;
 function orderNow(){
   if(ordering)return;ordering=true;var b=$('orderBtn');b.textContent='Preparing your design…';
-  var k=kit(),d={title:model().name+' '+S.v,kit:k?k.name:'',price:k&&k.price||0,spec:specLines(),link:link(),t:Date.now()};
+  var k=kit(),d={title:model().name+' '+S.v,kit:k?k.name:'',price:k&&k.price||0,ship:k&&k.ship||'',spec:specLines(),link:link(),t:Date.now()};
   function go(){try{localStorage.setItem('dz_order',JSON.stringify(d))}catch(e){d.img='';try{localStorage.setItem('dz_order',JSON.stringify(d))}catch(_){}}
     location.href='order.html#d='+code()}
   toPng().then(function(u){d.img=u;go()},function(){d.img='';go()});

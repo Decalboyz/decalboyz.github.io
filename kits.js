@@ -5,7 +5,7 @@
 (function(){
   // Same ids as MODELS in designer.html. Anything else becomes a new motorcycle.
   var BIKES=[['click125','Honda Click 125','V1,V2,V3'],['click150','Honda Click 150','V1,V2,V3'],['click160','Honda Click 160','Standard'],
-             ['aerox','Yamaha Aerox 155','V1,V2,V3'],['nmax','Yamaha NMAX 155','V1,V2'],['smash','Suzuki Smash 115','Standard']];
+             ['aerox','Yamaha Aerox 155','V1,V2,V3'],['nmax','Yamaha NMAX 155','V1,V2'],['sniper150','Yamaha Sniper 150','V1,V2'],['smash','Suzuki Smash 115','Standard']];
   var MAXW=1400, MAXB=880000; // Firestore doc limit is 1 MB
 
   function slug(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'').slice(0,30)}
