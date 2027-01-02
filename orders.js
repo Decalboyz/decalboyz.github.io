@@ -34,7 +34,8 @@ window.DZOrders=(function(){
       var fresh=l.filter(function(x){return x.status!=='done'}),done=l.filter(function(x){return x.status==='done'});
       function card(o){
         var d=o.createdAt&&o.createdAt.toDate?o.createdAt.toDate().toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}):'',tel=String(o.phone||'').replace(/[^\d+]/g,'');
-        var det=String(o.text||'').split('\n').filter(function(t){return /^[^:]+: /.test(t)&&!/^(Sang-ayon|Pangalan|Cellphone)/.test(t)});
+        o.text=String(o.text||'').replace(/^COD fee: .*\n?/m,''); /* first orders had a COD fee that the shop does not charge */
+        var det=o.text.split('\n').filter(function(t){return /^[^:]+: /.test(t)&&!/^(Sang-ayon|Pangalan|Cellphone)/.test(t)});
         return '<div class="card ord"><span class="pill '+(o.status==='done'?'ok':'')+'">'+(o.status==='done'?'Nakuha na':'Bago')+'</span> <span class="muted">'+esc(o.no)+' · '+esc(d)+'</span>'+
           '<h2 style="margin:8px 0 0">'+esc(o.name)+'</h2><a href="tel:'+esc(tel)+'" style="color:#fff;font-weight:700;font-size:18px">'+esc(o.phone)+'</a>'+
           '<dl>'+det.map(function(t){var i=t.indexOf(': ');return '<dt>'+esc(t.slice(0,i))+'</dt><dd>'+esc(t.slice(i+2))+'</dd>'}).join('')+'</dl>'+
