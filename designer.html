@@ -377,6 +377,8 @@ var QUICK=['#e11d2e','#ff8a00','#facc15','#a3e635','#16a34a','#00e1ff','#0a7cff'
 var DEF={m:'click125',v:'V3',st:'blade',g:'solid',c1:'#e11d2e',c2:'#2b0306',a1:'#ffffff',a2:'#111111',fi:'Glossy',nm:'YOUR NAME',f:'Anton',num:'46',tc:'#ffffff',to:'#111111',nc:'#111111',nb:'#ffffff',br:1,side:'L',gy:''};
 var S=Object.assign({},DEF);
 try{var h=location.hash.match(/d=([^&]+)/);if(h)Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/'))))))}catch(e){}
+var WANT={m:S.m,v:S.v}; /* kept for kits that load later from Firestore */
+addEventListener('click',function(){WANT=null},{once:true,capture:true});
 
 function model(){return MODELS.filter(function(m){return m.id===S.m})[0]||MODELS[0]}
 
@@ -711,6 +713,7 @@ function addKits(l){
               color:d.color,hue:typeof d.hue==='number'?d.hue:0,grey:false,price:d.price||0});
     KITS[key]=cur;
   });
+  if(WANT&&KITS[WANT.m+'|'+WANT.v]){S.m=WANT.m;S.v=WANT.v}
   syncInputs();render();
 }
 if(window.dbReady)window.dbReady.then(function(db){

@@ -30,6 +30,7 @@ textarea{min-height:70px}
 .rev img{width:120px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:12px}
 .pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#f59e0b33;color:#fbbf24}
 .pill.ok{background:#22c55e26;color:#4ade80}
+#newOrder{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}#newOrder .card{width:100%;max-width:420px;border-color:var(--red)}#newOrder p{margin-bottom:10px;overflow-wrap:anywhere}.ord dl{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:4px 14px;margin:12px 0}.ord dt{color:var(--muted)}.ord dd{overflow-wrap:anywhere}.ophs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ophs figure{margin:0}.ophs img{width:100%;max-height:260px;object-fit:contain;background:#000;border-radius:10px;display:block}.ophs figcaption{font-size:13px;color:var(--muted);margin-top:4px}
 .grid{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -58,6 +59,7 @@ td input{min-width:90px;padding:8px;font-size:15px}
 <script src="defaults.js"></script>
 <script src="uploads.js"></script>
 <script src="kits.js"></script>
+<script src="orders.js"></script>
 </head>
 <body>
 <header><b>Decalboyz · Website Admin</b><span id="who" class="muted"></span></header>
@@ -66,7 +68,7 @@ td input{min-width:90px;padding:8px;font-size:15px}
 
 <script>
 (function(){
-  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, auth, tab=location.hash==='#kits'?'kits':'up';
+  var D=window.DZ_DEFAULTS, app=document.getElementById('app'), db, auth, tab=location.hash==='#kits'?'kits':location.hash==='#orders'?'orders':'up';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function toast(t,bad){var e=document.getElementById('toast');e.textContent=t;e.style.background=bad?'#b91c1c':'#15803d';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},2600)}
   function fail(e){console.warn(e);toast(e&&e.code==='permission-denied'?'Bawal: hindi admin ang account na ito':'May error: '+(e&&e.message||e),true)}
@@ -87,19 +89,20 @@ td input{min-width:90px;padding:8px;font-size:15px}
       var h=document.getElementById('loginHelp');if(h)h.innerHTML=helpHtml();
       toast(e&&/popup-blocked/.test(e.code)?'Popup blocked. Allow pop-ups, then try again.':'Login failed. Open this link in Chrome.',true)})}
     auth.onAuthStateChanged(function(u){
-      if(!u){app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Log in with your Decalboyz staff Gmail.</p><button class="btn-red" id="login">Login with Google</button><div id="loginHelp">'+(inApp?helpHtml():'')+'</div></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
+      if(!u){window.DZOrders.off();app.innerHTML='<div class="center"><p class="muted" style="margin-bottom:16px">Log in with your Decalboyz staff Gmail.</p><button class="btn-red" id="login">Login with Google</button><div id="loginHelp">'+(inApp?helpHtml():'')+'</div></div>';document.getElementById('login').onclick=signIn;document.getElementById('who').textContent='';return}
       document.getElementById('who').innerHTML=esc(u.email)+' · <a href="#" id="out" style="color:#a1a1aa">Logout</a>';
       document.getElementById('out').onclick=function(e){e.preventDefault();auth.signOut()};
       render();
+      window.DZOrders.watch({db:db,esc:esc,toast:toast,fail:fail},function(){tab='orders';render()});
     });
   });
 
   function render(){
-    var T=[['up','📤 Content uploads'],['kits','🎨 Designer kits'],['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After'],['staff','👥 Staff']];
+    var T=[['orders','🧾 Orders'],['up','📤 Content uploads'],['kits','🎨 Designer kits'],['rev','⭐ Reviews'],['price','💰 Presyo'],['info','🕘 Oras at lugar'],['ba','🖼️ Before/After'],['staff','👥 Staff']];
     app.innerHTML='<div class="tabs"><a class="btn" style="flex:none;text-decoration:none" target="_blank" rel="noopener" href="https://claude.ai/artifact/U4aTZSXfDSiGrxDWspvwbc">🚀 Future Expansion</a>'+T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="pane"><p class="muted">Naglo-load…</p></div>';
     app.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
     var ctx={db:db,auth:auth,esc:esc,toast:toast,fail:fail};
-    ({up:function(p){window.DZUploads.render(p,ctx)},kits:function(p){window.DZKits.render(p,ctx)},rev:reviews,price:prices,info:info,ba:beforeAfter,staff:function(p){window.DZUploads.staff(p,ctx)}})[tab](document.getElementById('pane'));
+    ({orders:function(p){window.DZOrders.render(p,ctx)},up:function(p){window.DZUploads.render(p,ctx)},kits:function(p){window.DZKits.render(p,ctx)},rev:reviews,price:prices,info:info,ba:beforeAfter,staff:function(p){window.DZUploads.staff(p,ctx)}})[tab](document.getElementById('pane'));window.DZOrders.count();
   }
 
   /* Reviews */
