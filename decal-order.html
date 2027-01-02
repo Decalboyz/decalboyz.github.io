@@ -53,11 +53,10 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
 <section data-step="1"><h1 tabindex="-1">Order form</h1><p class="sub">Show us your motorcycle and pick your decals.</p>
   <div class="q" data-need="bike"><div class="lab">Picture of your motorcycle</div><label class="photo"><input type="file" id="bike" accept="image/*"><img alt="Your motorcycle" hidden><span>Add a picture</span></label></div>
   <div class="q"><label for="model">Type of motorcycle<small>You can skip this if you added a picture.</small></label><input type="text" id="model" placeholder="Example: Honda Beat" autocomplete="off"></div>
-  <fieldset class="q" data-need="kind"><legend>Type of decals</legend><div class="pick big" data-pick="kind" data-o="Stock decals~Like the original decals of the motorcycle.|Full decals~Printed design that covers the body.|Help me choose~We will explain the difference and the price."></div></fieldset>
+  <fieldset class="q" data-need="kind"><legend>Type of decals</legend><div class="pick big" data-pick="kind" data-o="Stock decals~Like the original. Tap to add a picture.|Full decals~Covers the body. Tap to add a picture.|Help me choose~We will explain the difference and the price."></div></fieldset>
+  <div class="q" id="qPeg" hidden><div class="lab">Picture of the decals you want<small>No picture? Just tap Next. We will design it for you.</small></div><label class="photo"><input type="file" id="peg" accept="image/*"><img alt="Decals you want" hidden><span>Add a picture</span></label></div>
 </section>
-<section data-step="2" hidden><h1 tabindex="-1">Your design</h1><p class="sub">Copy a design, or let us make one.</p>
-  <fieldset class="q" data-need="mode"><legend>Who makes the design?</legend><div class="pick big" data-pick="mode" data-o="I have a design to follow~Send us a picture of it.|Decalboyz will design it~No picture needed."></div></fieldset>
-  <div class="q" id="qPeg" data-need="peg" hidden><div class="lab">Picture of the design</div><label class="photo"><input type="file" id="peg" accept="image/*"><img alt="Design to follow" hidden><span>Add a picture</span></label></div>
+<section data-step="2" hidden><h1 tabindex="-1">Your design</h1><p class="sub">Tell us what to put on your decals.</p>
   <div class="q"><label for="theme">Colors, name or number<small>Optional</small></label><textarea id="theme" placeholder="Example: red and white, name JUAN"></textarea></div>
   <fieldset class="q" data-need="print"><legend>Kind of print</legend><div class="pick big" data-pick="print" data-o="Eco-solvent with cold laminate|UV print|Help me choose"></div></fieldset>
 </section>
@@ -97,7 +96,7 @@ const PAGE_ID='100063638780791', PHONE='09171586498', KEY='dz_custom_order';
 const $=i=>document.getElementById(i), all=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TEXT=['model','theme','name','phone','street','prov'];
-const ASK={bike:'Add a picture, or type your motorcycle below.',kind:'Choose the type of decals.',mode:'Choose who makes the design.',peg:'Add a picture of the design.',print:'Choose the kind of print.',name:'Type your full name.',phone:'Type an 11-digit number that starts with 09.',get:'Choose COD or install at the shop.',street:'Type your complete address.',prov:'Choose your province.',agree:'Please read the rules, then check the box.'};
+const ASK={bike:'Add a picture, or type your motorcycle below.',kind:'Choose the type of decals.',print:'Choose the kind of print.',name:'Type your full name.',phone:'Type an 11-digit number that starts with 09.',get:'Choose COD or install at the shop.',street:'Type your complete address.',prov:'Choose your province.',agree:'Please read the rules, then check the box.'};
 const pics={bike:null,peg:null}; let step=1, text='', slipBlob=null;
 all('[data-pick]').forEach(d=>d.innerHTML=d.dataset.o.split('|').map(o=>{const [a,b]=o.split('~');return `<label><input type="radio" name="${d.dataset.pick}" value="${esc(a)}"><span>${esc(a)}${b?`<em>${esc(b)}</em>`:''}</span></label>`}).join(''));
 /* Shipping is the same as the limber mat shop for one small parcel (Ryan, 2027-01-02): Luzon 100, Visayas and Mindanao 120. COD fee 100. */
@@ -106,11 +105,11 @@ const VISMIN='Agusan del Norte|Agusan del Sur|Aklan|Antique|Basilan|Biliran|Boho
 $('prov').insertAdjacentHTML('beforeend',[['Luzon',LUZON],['Visayas and Mindanao',VISMIN]].map(([g,l])=>`<optgroup label="${g}">${l.map(p=>`<option>${p}</option>`).join('')}</optgroup>`).join(''));
 const COD_FEE=100, shipFee=()=>LUZON.includes($('prov').value)?100:VISMIN.includes($('prov').value)?120:0;
 const got=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'', val=i=>$(i).value.trim();
-const cod=()=>got('get').startsWith('Cash'), own=()=>got('mode').startsWith('I have');
+const cod=()=>got('get').startsWith('Cash'), own=()=>!!pics.peg;
 const phoneOk=()=>/^(09\d{9}|639\d{9})$/.test(val('phone').replace(/\D/g,''));
-const has={kind:()=>got('kind'),mode:()=>got('mode'),print:()=>got('print'),get:()=>got('get'),bike:()=>pics.bike||val('model'),peg:()=>!own()||pics.peg,phone:phoneOk,agree:()=>$('agree').checked};
-function sync(){ $('qPeg').hidden=!own(); $('qStreet').hidden=$('qProv').hidden=!cod(); const f=shipFee(); $('fees').hidden=!cod()||!f; $('fees').innerHTML=`<b>Added to the price of your decals</b><p><span>COD fee</span><span>₱${COD_FEE}</span></p><p><span>Shipping</span><span>₱${f}</span></p><p><span>Total added</span><span>₱${COD_FEE+f}</span></p><small>Any down payment is taken off what you pay the rider.</small>`; }
-function keep(){ try{ const d={}; TEXT.forEach(i=>d[i]=$(i).value); ['kind','mode','print','get'].forEach(n=>d['_'+n]=got(n)); localStorage.setItem(KEY,JSON.stringify(d)); }catch(_){} }
+const has={kind:()=>got('kind'),print:()=>got('print'),get:()=>got('get'),bike:()=>pics.bike||val('model'),phone:phoneOk,agree:()=>$('agree').checked};
+function sync(){ $('qPeg').hidden=!got('kind')||(got('kind')==='Help me choose'&&!pics.peg); $('qStreet').hidden=$('qProv').hidden=!cod(); const f=shipFee(); $('fees').hidden=!cod()||!f; $('fees').innerHTML=`<b>Added to the price of your decals</b><p><span>COD fee</span><span>₱${COD_FEE}</span></p><p><span>Shipping</span><span>₱${f}</span></p><p><span>Total added</span><span>₱${COD_FEE+f}</span></p><small>Any down payment is taken off what you pay the rider.</small>`; }
+function keep(){ try{ const d={}; TEXT.forEach(i=>d[i]=$(i).value); ['kind','print','get'].forEach(n=>d['_'+n]=got(n)); localStorage.setItem(KEY,JSON.stringify(d)); }catch(_){} }
 try{ const d=JSON.parse(localStorage.getItem(KEY)||'{}'); TEXT.forEach(i=>{ if(d[i]) $(i).value=d[i]; }); all('[data-pick] input').forEach(r=>{ if(d['_'+r.name]===r.value) r.checked=true; }); }catch(_){}
 function show(n,focus=true){ step=n; const end=n===5; all('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n); $('done').hidden=!end; $('form').hidden=end;
   $('count').textContent=end?'Send your order':`Step ${n} of 4`; all('#prog i').forEach((e,i)=>e.classList.toggle('on',i<n)); $('back').hidden=n===1; $('next').hidden=end; $('next').textContent=n===4?'Make my order':'Next'; $('back').style.flex=end?'1':''; $('back').textContent=end?'Change my order':'Back'; $('back').style.fontSize=''; scrollTo(0,0);
@@ -121,6 +120,9 @@ function check(){ let first=null; all(`[data-step="${step}"] [data-need]`).forEa
 document.addEventListener('input',e=>{ const q=e.target.closest('.q'); if(q) clearErr(q); sync(); keep(); if(e.target.id==='model') clearErr($('bike').closest('.q')); });
 /* Shrink the picture so the order slip stays light. */
 async function load(f){ const u=URL.createObjectURL(f); try{ const i=new Image(); i.src=u; await i.decode(); const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)), c=document.createElement('canvas'); c.width=Math.round(i.naturalWidth*k); c.height=Math.round(i.naturalHeight*k); c.getContext('2d').drawImage(i,0,0,c.width,c.height); return c; } finally{ URL.revokeObjectURL(u); } }
+/* Tapping Stock or Full decals opens the phone's photos right away (Ryan, 2027-01-02). Not when moving with the keyboard, and not again once there is a picture. */
+let byKey=false; document.addEventListener('keydown',()=>byKey=true,true); document.addEventListener('pointerdown',()=>byKey=false,true);
+document.querySelector('[data-pick="kind"]').addEventListener('click',e=>{ if(e.target.name!=='kind') return; sync(); if(!byKey&&!pics.peg&&e.target.value!=='Help me choose') $('peg').click(); });
 for(const k of ['bike','peg']) $(k).onchange=async()=>{ const f=$(k).files[0], L=$(k).closest('label'), q=L.closest('.q'), t=L.querySelector('span'); if(!f) return; t.textContent='Loading picture…';
   try{ pics[k]=await load(f); const i=L.querySelector('img'); i.src=pics[k].toDataURL('image/jpeg',.8); i.hidden=false; L.classList.add('has'); t.textContent='Change picture'; clearErr(q); }catch(_){ t.textContent=pics[k]?'Change picture':'Add a picture'; clearErr(q); q.insertAdjacentHTML('beforeend','<p class="err" role="alert">This picture cannot be opened. Try a JPG or a screenshot.</p>'); } };
 /* "Label: value" lines: the Shop System reads them back with "Paste order". Keep the labels the same in both. */
