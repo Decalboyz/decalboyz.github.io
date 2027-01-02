@@ -50,7 +50,7 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
 <header><div class="bar"><a class="logo" href="./">Decal<b>boyz</b></a><span id="count">Step 1 of 5</span></div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></header>
 <main>
 <form id="form" novalidate>
-<section data-step="1"><h1 tabindex="-1">Your motorcycle</h1><p class="sub">Any motorcycle is okay, even if it is not on our website.</p>
+<section data-step="1"><h1 tabindex="-1">Your motorcycle</h1><p class="sub">You can order for any motorcycle. If we have no template for it yet, we will check first if we can get one.</p>
   <fieldset class="q" data-need="brand"><legend>Brand</legend><div class="pick" data-pick="brand" data-o="Honda|Yamaha|Suzuki|Kawasaki|Other"></div></fieldset>
   <div class="q" data-need="model"><label for="model">Model</label><input type="text" id="model" placeholder="Example: Click, Aerox, Raider" autocomplete="off"></div>
   <fieldset class="q" data-need="version"><legend>Version</legend><div class="pick" data-pick="version" data-o="V1|V2|V3|V4|Not sure|Other"></div><input type="text" id="versionOther" aria-label="Type the version" placeholder="Type the version" style="margin-top:10px" hidden></fieldset>
@@ -60,7 +60,7 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
 </section>
 <section data-step="2" hidden><h1 tabindex="-1">Your decals</h1><p class="sub">Tell us what you need, then the design you want.</p>
   <fieldset class="q" data-need="kind"><legend>What kind of decals?</legend><div class="pick big" data-pick="kind" data-o="Stock decals~Like the original decals of the motorcycle. You can change the color and add a name.|Full decals~Printed design that covers the body of the motorcycle.|Help me choose~We will explain the difference and the price."></div></fieldset>
-  <fieldset class="q" data-need="mode"><legend>Who makes the design?</legend><div class="pick big" data-pick="mode" data-o="I have a design to follow~Send us a picture of the decals you want.|Decalboyz will design it~We send you a template. You choose the colors, name and number."></div></fieldset>
+  <fieldset class="q" data-need="mode"><legend>Who makes the design?</legend><div class="pick big" data-pick="mode" data-o="I have a design to follow~Send us a picture of the decals you want.|Decalboyz will design it~You choose the colors, name and number."></div></fieldset>
   <div class="q" id="qPeg" data-need="peg" hidden><div class="lab">Picture of the decals you want</div><label class="photo"><input type="file" id="peg" accept="image/*"><img alt="Design to follow" hidden><span>Add a picture</span></label></div>
   <div class="q" data-need="colors"><label for="colors">Decal colors you want</label><input type="text" id="colors" placeholder="Example: red and white" autocomplete="off"></div>
   <div class="q"><label for="theme">Theme, name or number<small>Optional</small></label><textarea id="theme" placeholder="Example: racing style, name JUAN, number 27"></textarea></div>
@@ -86,6 +86,7 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
     <li class="hot"><b>2 revisions only</b>After 2 revisions, we need a down payment of at least ₱300 before we continue your layout. It is not refundable, but we take it off your final price. Example: ₱1,300 less ₱300 is ₱1,000 left to pay.</li>
     <li><b>Paid orders go first</b>Orders with a down payment or full payment are first in line, first come, first served.</li>
     <li><b>Layouts have a watermark</b>The layout we send for your approval has a Decalboyz watermark.</li>
+    <li><b>Some motorcycles have no template yet</b>We cannot promise a template for every motorcycle. We will tell you first if we can make your decals.</li>
     <li><b>Printing takes 2 to 3 days</b>It starts after you approve the layout.</li>
     <li><b>We accept COD</b>You can pay when your decals arrive. We add a ₱100 COD fee and the shipping fee: ₱100 for Luzon, ₱120 for Visayas and Mindanao.</li>
   </ol>
