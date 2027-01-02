@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Custom Decals | Decalboyz Lipa Batangas</title>
-<meta name="claude:search" content="Full-screen Tagalog order form for custom motorcycle decals. The customer fills in the motorcycle, pictures, design, print type and contact details, reads the shop rules, then sends the order on Messenger. Dark page, one step per screen.">
+<meta name="claude:search" content="Full-screen Tagalog order form for custom motorcycle decals. The customer fills in the motorcycle, pictures, design, print type and contact details, reads the shop rules, then sends the order to the shop with one button. Messenger is the fallback. Dark page, one step per screen.">
 <meta name="description" content="Order custom printed motorcycle decals. Tell us your motorcycle, send your pictures, and pick your design and print. Cash on delivery accepted.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Decalboyz">
@@ -36,13 +36,14 @@ input[type=text],input[type=tel],select,textarea{width:100%;min-height:58px;padd
 .pick input:checked+span{border-color:var(--red);background:#45121a}.pick input:checked+span em{color:#f3d9dc}
 .photo{display:block;position:relative;cursor:pointer}.photo span{display:flex;align-items:center;justify-content:center;min-height:120px;border:2px dashed #77778a;border-radius:14px;background:#17171b;font-weight:700;padding:14px;text-align:center}.photo img{display:block;width:100%;max-height:320px;object-fit:contain;background:#000;border-radius:14px}.photo span{flex-direction:column;gap:4px}.photo b{font-size:20px}.photo em{font-style:normal;font-weight:400;font-size:16px;color:var(--muted)}.photo.has span{min-height:52px;border-style:solid;margin-top:8px}
 .kits{border:2px solid var(--line);border-radius:14px;background:#17171b;overflow:hidden}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}.slides a{display:flex;align-items:center;gap:12px;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;color:#fff;text-decoration:none;padding-right:12px}.slides a:focus-visible{outline-offset:-4px}.slides img{flex:none;width:152px;height:95px;object-fit:cover}.slides span{line-height:1.3}.slides a::after{content:'›';margin-left:auto;font-size:30px;line-height:1}.slides b,.slides em{display:block}.slides b{font-size:18px}.slides em{font-style:normal;font-size:16px;color:var(--muted)}
+#match:not(:empty){margin-top:12px;border:2px solid #2f9e5b;border-radius:14px;background:#10251a;overflow:hidden}#match p{padding:12px 14px 10px;font-weight:700}#match a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-top:1px solid #2f9e5b;padding-right:12px}#match a:focus-visible{outline-offset:-4px}#match img{flex:none;width:112px;height:70px;object-fit:cover;background:#fff}#match b,#match em{display:block;line-height:1.3}#match em{font-style:normal;font-size:16px;color:var(--muted)}#match a::after{content:"›";margin-left:auto;font-size:30px;line-height:1}
 .err{color:#ff98a2;font-weight:700;margin-top:8px}.bad input[type=text],.bad input[type=tel],.bad select,.bad textarea,.bad .pick span,.bad .photo span{border-color:#ff6673}
 .rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}.rules li{background:var(--card);border-radius:14px;padding:16px}.rules b{display:block;font-size:20px;margin-bottom:3px}.rules .hot{background:#45121a}
 .fees{background:var(--card);border-radius:14px;padding:16px;margin-bottom:26px}.fees p{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.fees p:last-of-type{font-weight:800;border-top:1px solid var(--line);margin-top:5px;padding-top:10px}.fees small{display:block;color:var(--muted);font-size:16px;margin-top:6px}
 .q>label.agree{display:flex;gap:14px;align-items:flex-start;font-weight:700;cursor:pointer}.agree input{width:30px;height:30px;flex:none;accent-color:var(--red)}
 footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid #2a2a31}
 .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 20px;border-radius:14px;border:2px solid var(--line);background:#17171b;color:#fff;font:800 19px/1.2 Inter,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;width:100%}.btn.red{background:var(--red);border-color:var(--red)}.btn.blue{background:#0866e0;border-color:#0866e0}footer .back{flex:0 0 104px}
-.do{display:grid;gap:10px;margin-bottom:28px}.do h2{font:800 21px/1.3 Inter,system-ui,sans-serif}.slip{width:100%;border-radius:12px;display:block;background:#fff}.ok{color:#8ce8ab;font-weight:700;min-height:26px}
+.do{display:grid;gap:10px;margin-bottom:28px}.do h2{font:800 21px/1.3 Inter,system-ui,sans-serif}.slip{width:100%;border-radius:12px;display:block;background:#fff}.no{font-size:21px;margin:0 0 16px}.tel{color:inherit;font-weight:700}.ok{color:#8ce8ab;font-weight:700;min-height:26px}
 .msg{white-space:pre-wrap;font:16px/1.5 Inter,system-ui,sans-serif;background:var(--card);border-radius:12px;padding:14px;overflow-wrap:anywhere}details summary{cursor:pointer;font-weight:700;padding:10px 0}
 </style>
 </head>
@@ -55,15 +56,15 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
   <div class="q" data-need="bike"><label class="photo"><input type="file" id="bike" accept="image/*"><img alt="Picture ng motor ninyo" hidden><span><b>Picture ng motor ninyo</b><em>Pindutin para maglagay ng picture</em></span></label></div>
   <div class="q"><label class="photo"><input type="file" id="peg" accept="image/*"><img alt="Picture ng decals na gusto ninyo" hidden><span><b>Picture ng decals na gusto ninyo</b><em>Kung wala, kami ang gagawa ng design</em></span></label></div>
   <div class="q kits"><div class="slides" id="kits" role="group" aria-label="Mga designer kit"><a href="designer.html#d=eyJtIjoiY2xpY2sxMjUiLCJ2IjoiVjMiLCJjMSI6IiNkOTAzMDcifQ"><img src="img/order/kit-click-v3.jpg" alt="" width="880" height="550"><span><b>Designer kit</b><em>Honda Click V3</em></span></a><a href="designer.html#d=eyJtIjoiYWVyb3giLCJ2IjoiVjMiLCJjMSI6IiMwMGFlZWQifQ"><img src="img/order/kit-aerox-v3.jpg" alt="" width="880" height="550" loading="lazy"><span><b>Designer kit</b><em>Yamaha Aerox V3</em></span></a><a href="designer.html#d=eyJtIjoic25pcGVyMTUwIiwidiI6IlYxIiwiYzEiOiIjMGExNGZmIn0"><img src="img/order/kit-sniper-150.jpg" alt="" width="880" height="550" loading="lazy"><span><b>Designer kit</b><em>Yamaha Sniper 150</em></span></a><a href="designer.html#d=eyJtIjoiY2xpY2sxNjAiLCJ2IjoiU3RhbmRhcmQiLCJjMSI6IiMwNmY3ZTQiLCJrZCI6MX0"><img src="img/order/kit-click-160.jpg" alt="" width="880" height="550" loading="lazy"><span><b>Designer kit</b><em>Honda Click 160</em></span></a><a href="designer.html#d=eyJtIjoibm1heCIsInYiOiJWMSIsImMxIjoiI2YyMTU4OCJ9"><img src="img/order/kit-nmax-v1.jpg" alt="" width="880" height="550" loading="lazy"><span><b>Designer kit</b><em>Yamaha NMAX V1</em></span></a><a href="designer.html#d=eyJtIjoiYWVyb3giLCJ2IjoiVjIifQ"><img src="img/order/kit-aerox-v2.jpg" alt="" width="880" height="550" loading="lazy"><span><b>Designer kit</b><em>Yamaha Aerox V2</em></span></a></div></div>
-  <div class="q"><label for="model">Type ng motor</label><input type="text" id="model" placeholder="Halimbawa: Honda Beat" autocomplete="off"></div>
-  <div class="q"><label for="theme">Remarks<small>Ano ang gusto ninyong ipagawa o ipabago?</small></label><textarea id="theme" placeholder="Halimbawa: gawing blue ang kulay, lagyan ng pangalan sa gilid, tanggalin ang number"></textarea></div>
+  <div class="q"><label for="model">Type ng motor</label><input type="text" id="model" maxlength="80" placeholder="Halimbawa: Honda Beat" autocomplete="off"><div id="match" role="status"></div></div>
+  <div class="q"><label for="theme">Remarks<small>Ano ang gusto ninyong ipagawa o ipabago?</small></label><textarea id="theme" maxlength="1000" placeholder="Halimbawa: gawing blue ang kulay, lagyan ng pangalan sa gilid, tanggalin ang number"></textarea></div>
 </section>
 <section data-step="2" hidden><h1 tabindex="-1">Detalye ninyo</h1><p class="sub">Para lang ito sa order ninyo.</p>
-  <div class="q" data-need="name"><label for="name">Buong pangalan</label><input type="text" id="name" autocomplete="name"></div>
-  <div class="q" data-need="phone"><label for="phone">Cellphone number</label><input type="tel" id="phone" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
+  <div class="q" data-need="name"><label for="name">Buong pangalan</label><input type="text" id="name" maxlength="80" autocomplete="name"></div>
+  <div class="q" data-need="phone"><label for="phone">Cellphone number</label><input type="tel" id="phone" maxlength="20" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
   <fieldset class="q" data-need="print"><legend>Klase ng print</legend><div class="pick big" data-pick="print" data-o="Eco-solvent with cold laminate|UV print|Tulungan akong pumili"></div></fieldset>
   <fieldset class="q" data-need="get"><legend>Paano ninyo kukunin?</legend><div class="pick big" data-pick="get" data-o="Cash on delivery (COD)~Ipapadala namin sa inyo.|Ikakabit sa shop~Pumunta sa San Sebastian, Lipa City, Batangas."></div></fieldset>
-  <div class="q" id="qStreet" data-need="street" hidden><label for="street">Kumpletong address</label><textarea id="street" autocomplete="street-address" placeholder="House no., street, barangay, city, landmark"></textarea></div>
+  <div class="q" id="qStreet" data-need="street" hidden><label for="street">Kumpletong address</label><textarea id="street" maxlength="250" autocomplete="street-address" placeholder="House no., street, barangay, city, landmark"></textarea></div>
   <div class="q" id="qProv" data-need="prov" hidden><label for="prov">Probinsya</label><select id="prov"><option value="">Piliin ang probinsya</option></select></div>
   <div class="fees" id="fees" aria-live="polite" hidden></div>
 </section>
@@ -80,15 +81,20 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
   <div class="q" data-need="agree"><label class="agree"><input type="checkbox" id="agree"><span>Nabasa ko at sang-ayon ako sa rules.</span></label></div>
 </section>
 </form>
-<section id="done" hidden><h1 tabindex="-1">Malapit na</h1><p class="sub">Hindi pa naipapadala ang order ninyo. Gawin ang dalawang ito.</p>
-  <div class="do"><h2>1. I-save ang picture ng order</h2><img class="slip" id="slip" alt="Order ninyo, kasama ang detalye at mga picture"><button type="button" class="btn" id="save">I-save ang picture</button><p class="sub" style="margin:0">Kung ayaw gumana, pindutin nang matagal ang picture, tapos i-save.</p></div>
-  <div class="do"><h2>2. I-send sa Messenger namin</h2><p>I-paste ang order sa chat, i-attach ang picture na na-save, tapos i-send.</p><a class="btn blue" id="msgr" target="_blank" rel="noopener">I-copy ang order at buksan ang Messenger</a><p class="ok" id="ok" role="status"></p>
-  <p>Walang Messenger? Mag-text o tumawag sa <a href="tel:+639171586498" style="color:inherit;font-weight:700">0917-158-6498</a>.</p><a class="btn" id="sms">I-send sa text</a>
+<section id="sent" hidden><h1 tabindex="-1">Naipadala na ang order ninyo</h1><p class="no">Order no. <b id="no"></b></p>
+  <div class="do"><p>Nakuha na namin ang detalye at mga picture ninyo. Kokontakin namin kayo sa <b id="sentTo"></b> para sa presyo.</p><a class="btn blue" id="chat" target="_blank" rel="noopener">I-message kami sa Messenger</a><p>Puwede rin kayong tumawag o mag-text sa <a class="tel" href="tel:+639171586498">0917-158-6498</a>.</p>
+  <details><summary>Tingnan ang order ko</summary><pre class="msg" id="sentMsg"></pre></details></div>
+</section>
+<section id="done" hidden><h1 tabindex="-1">Hindi naipadala</h1><p class="sub">Tingnan ang internet ninyo, tapos subukan ulit. Nandito pa ang order ninyo.</p>
+  <div class="do"><button type="button" class="btn red" id="again">Subukan ulit</button></div>
+  <div class="do"><h2>Ayaw pa rin? I-send sa Messenger.</h2><p>I-save ang picture ng order, tapos i-attach ito sa chat.</p><img class="slip" id="slip" alt="Order ninyo, kasama ang detalye at mga picture"><button type="button" class="btn" id="save">I-save ang picture</button><a class="btn blue" id="msgr" target="_blank" rel="noopener">I-copy ang order at buksan ang Messenger</a><p class="ok" id="ok" role="status"></p>
+  <p>Walang Messenger? Mag-text o tumawag sa <a class="tel" href="tel:+639171586498">0917-158-6498</a>.</p><a class="btn" id="sms">I-send sa text</a>
   <details><summary>Tingnan ang message</summary><pre class="msg" id="msg"></pre></details></div>
 </section>
 </main>
 <footer><button type="button" class="btn back" id="back" hidden>Bumalik</button><button type="button" class="btn red" id="next">Susunod</button></footer>
 </div>
+<script src="firebase-config.js"></script>
 <script>
 {
 const PAGE_ID='100063638780791', PHONE='09171586498', KEY='dz_custom_order';
@@ -96,7 +102,7 @@ const $=i=>document.getElementById(i), all=(q,r=document)=>[...r.querySelectorAl
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TEXT=['model','theme','name','phone','street','prov'];
 const ASK={bike:'Maglagay ng picture, o i-type ang motor ninyo sa ibaba.',print:'Piliin ang klase ng print.',name:'Ilagay ang buong pangalan.',phone:'Ilagay ang 11-digit na number na nagsisimula sa 09.',get:'Piliin kung COD o ikakabit sa shop.',street:'Ilagay ang kumpletong address.',prov:'Piliin ang probinsya.',agree:'Basahin ang rules, tapos i-check ang box.'};
-const pics={bike:null,peg:null}; let step=1, text='', slipBlob=null;
+const pics={bike:null,peg:null}; let step=1, text='', slipBlob=null, sendId='';
 all('[data-pick]').forEach(d=>d.innerHTML=d.dataset.o.split('|').map(o=>{const [a,b]=o.split('~');return `<label><input type="radio" name="${d.dataset.pick}" value="${esc(a)}"><span>${esc(a)}${b?`<em>${esc(b)}</em>`:''}</span></label>`}).join(''));
 /* Shipping is the same as the limber mat shop for one small parcel (Ryan, 2027-01-02): Luzon 100, Visayas and Mindanao 120. COD fee 100. */
 const LUZON='Abra|Albay|Apayao|Aurora|Bataan|Batanes|Batangas|Benguet|Bulacan|Cagayan|Camarines Norte|Camarines Sur|Catanduanes|Cavite|Ifugao|Ilocos Norte|Ilocos Sur|Isabela|Kalinga|La Union|Laguna|Marinduque|Masbate|Metro Manila|Mountain Province|Nueva Ecija|Nueva Vizcaya|Occidental Mindoro|Oriental Mindoro|Palawan|Pampanga|Pangasinan|Quezon|Quirino|Rizal|Romblon|Sorsogon|Tarlac|Zambales'.split('|');
@@ -110,23 +116,37 @@ const has={print:()=>got('print'),get:()=>got('get'),bike:()=>pics.bike||val('mo
 function sync(){ $('qStreet').hidden=$('qProv').hidden=!cod(); const f=shipFee(); $('fees').hidden=!cod()||!f; $('fees').innerHTML=`<b>Dagdag sa presyo ng decals</b><p><span>COD fee</span><span>₱${COD_FEE}</span></p><p><span>Shipping</span><span>₱${f}</span></p><p><span>Kabuuang dagdag</span><span>₱${COD_FEE+f}</span></p><small>Ibabawas ang down payment sa babayaran ninyo sa rider.</small>`; }
 function keep(){ try{ const d={}; TEXT.forEach(i=>d[i]=$(i).value); ['print','get'].forEach(n=>d['_'+n]=got(n)); localStorage.setItem(KEY,JSON.stringify(d)); }catch(_){} }
 try{ const d=JSON.parse(localStorage.getItem(KEY)||'{}'); TEXT.forEach(i=>{ if(d[i]) $(i).value=d[i]; }); all('[data-pick] input').forEach(r=>{ if(d['_'+r.name]===r.value) r.checked=true; }); }catch(_){}
-function show(n,focus=true){ step=n; const end=n===4; all('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n); $('done').hidden=!end; $('form').hidden=end;
-  $('count').textContent=end?'I-send ang order':`Step ${n} ng 3`; all('#prog i').forEach((e,i)=>e.classList.toggle('on',i<n)); $('back').hidden=n===1; $('next').hidden=end; $('next').textContent=n===3?'Gawin ang order':'Susunod'; $('back').style.flex=end?'1':''; $('back').textContent=end?'Baguhin ang order':'Bumalik'; $('back').style.fontSize=''; scrollTo(0,0);
-  if(focus) (end?$('done'):document.querySelector(`[data-step="${n}"]`)).querySelector('h1').focus({preventScroll:true}); }
+function show(n,focus=true){ step=n; const end=n>3, box=n===4?$('done'):n===5?$('sent'):document.querySelector(`[data-step="${n}"]`); all('[data-step]').forEach(s=>s.hidden=s!==box); $('done').hidden=n!==4; $('sent').hidden=n!==5; $('form').hidden=end;
+  $('count').textContent=n===5?'Tapos na':n===4?'Hindi naipadala':`Step ${n} ng 3`; all('#prog i').forEach((e,i)=>e.classList.toggle('on',i<n)); $('back').hidden=n===1; $('next').hidden=end; $('next').textContent=n===3?'I-send ang order':'Susunod'; $('back').style.flex=end?'1':''; $('back').textContent=n===5?'Gumawa ng bagong order':n===4?'Baguhin ang order':'Bumalik'; scrollTo(0,0);
+  if(focus) box.querySelector('h1').focus({preventScroll:true}); }
 function clearErr(q){ q.classList.remove('bad'); q.querySelector('.err')?.remove(); }
 function check(){ let first=null; all(`[data-step="${step}"] [data-need]`).forEach(q=>{ clearErr(q); const k=q.dataset.need; if(q.hidden||(has[k]?has[k]():val(k))) return; q.classList.add('bad'); q.insertAdjacentHTML('beforeend',`<p class="err" role="alert">${esc(ASK[k])}</p>`); first=first||q; });
   if(first){ first.scrollIntoView({block:'center'}); first.querySelector('input:not([hidden]),textarea')?.focus({preventScroll:true}); } return !first; }
-document.addEventListener('input',e=>{ const q=e.target.closest('.q'); if(q) clearErr(q); sync(); keep(); if(e.target.id==='model') clearErr($('bike').closest('.q')); });
+document.addEventListener('input',e=>{ const q=e.target.closest('.q'); if(q) clearErr(q); sync(); keep(); sendId=''; if(e.target.id==='model') clearErr($('bike').closest('.q')); });
 /* Designer kit slideshow: moves by itself until the customer touches it. */
 const kits=$('kits'), at=()=>Math.round(kits.scrollLeft/(kits.clientWidth||1));
 let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const e of ['pointerdown','touchstart','wheel','focusin']) kits.addEventListener(e,()=>{ auto=false; },{passive:true});
 setInterval(()=>{ if(auto&&!document.hidden&&kits.clientWidth) kits.scrollTo({left:(at()+1)%kits.children.length*kits.clientWidth,behavior:'smooth'}); },2800);
+/* Looks for a ready Designer kit for the motorcycle typed above. Same kits as KITS in designer.html, plus the ones staff upload in admin.html.
+   A kit for another version or engine size is never shown. If the customer did not type the version, it says which one the kit is for. */
+const KIT=(m,name,words,cc,v,img,c1,kd)=>({m,name,words:words.split(' '),cc:cc?cc.split(' '):[],v,img:img.startsWith('data:')?img:`img/order/kit-${img}.jpg`,c1,kd});
+const KITLIST=[KIT('click125','Honda Click V3','click','125','V3','click-v3','#d90307'),KIT('click150','Honda Click V3','click','150','V3','click-v3','#d90307'),KIT('click160','Honda Click 160','click','160','','click-160','#06f7e4',1),KIT('aerox','Yamaha Aerox V3','aerox','155','V3','aerox-v3','#00aeed'),KIT('aerox','Yamaha Aerox V2','aerox','155','V2','aerox-v2'),KIT('nmax','Yamaha NMAX V1','nmax','155','V1','nmax-v1','#f21588'),KIT('sniper150','Yamaha Sniper 150 V1','sniper','150','V1','sniper-150','#0a14ff'),KIT('sniper150','Yamaha Sniper 150 V2','sniper','150','V2','sniper-150','#0a14ff')];
+const BRAND=/^(honda|yamaha|suzuki|kawasaki|motorstar|rusi|kymco|sym|euro|tvs|bajaj|cfmoto)$/;
+function near(a,b){ if(a===b) return true; if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1) return false; let i=0; while(a[i]===b[i]&&i<a.length) i++; const x=a.slice(i), y=b.slice(i); return x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)); }
+function readMotor(t){ t=' '+t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ')+' '; let v=''; t=t.replace(/ (?:version|versyon|bersyon|vers|ver|v) ?([1-9])(?= )/g,(_,n)=>{ v=v||'V'+n; return ' '; }); const cc=[]; t=t.replace(/ (\d{2,4}) ?(?:cc|fi|i|r|s|abs)?(?= )/g,(_,n)=>{ cc.push(n); return ' '; }).replace(/([a-z])(\d{3})(?:cc|fi|i|r|s)?(?= )/g,(_,a,n)=>{ cc.push(n); return a; }); const w=t.trim().split(/\s+/).filter(x=>x&&!BRAND.test(x)); return {v,cc,w:[...w,...w.slice(1).map((x,i)=>w[i]+x)]}; }
+function findKits(t){ const q=readMotor(t), hit=KITLIST.filter(k=>k.words.every(a=>q.w.some(b=>near(a,b)))&&(!q.v||q.v===k.v||(!k.v&&q.cc.length))&&q.cc.every(c=>!k.cc.length||k.cc.includes(c))); const seen={}, out=hit.filter(k=>!seen[k.name]&&(seen[k.name]=1)); return {kits:out,sure:out.every(k=>(!k.v||q.v)&&(!k.cc.length||k.cc.length&&(q.cc.length||k.m!=='click160'&&k.m!=='sniper150')))}; }
+function match(){ const {kits,sure}=val('model')?findKits(val('model')):{kits:[]}; const html=kits.length?`<p>${sure?'May kit na kami para sa motor ninyo.':'May kit na kami. Alin dito ang motor ninyo?'}</p>`+kits.slice(0,4).map(k=>{ const d={m:k.m,v:k.raw||k.v||'Standard'}; if(k.c1) d.c1=k.c1; if(k.kd) d.kd=k.kd; return `<a href="designer.html#d=${btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}"><img src="${esc(k.img)}" alt=""><span><b>${esc(k.name)}</b><em>Pumili ng design at kulay</em></span></a>`; }).join(''):''; if($('match').dataset.h!==html){ $('match').dataset.h=html; $('match').innerHTML=html; } }
+let typing; $('model').addEventListener('input',()=>{ clearTimeout(typing); typing=setTimeout(match,350); });
+/* Kits that staff uploaded in the admin page (public to read). Without internet the built-in list still works. */
+(async()=>{ const C=window.DECALBOYZ_FIREBASE; if(!C?.apiKey) return; try{ const r=await fetch(`https://firestore.googleapis.com/v1/projects/${C.projectId}/databases/(default)/documents:runQuery?key=${C.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'site'}],where:{fieldFilter:{field:{fieldPath:'type'},op:'EQUAL',value:{stringValue:'kit'}}},select:{fields:['on','model','modelName','version','card','color'].map(fieldPath=>({fieldPath}))}}})});
+  for(const {document:x} of await r.json()){ if(!x) continue; const f=k=>x.fields[k]?.stringValue||'', q=readMotor(f('modelName')||f('model')), v=f('version'); if(x.fields.on?.booleanValue===false||!f('model')||!f('card').startsWith('data:image/')) continue; const words=q.w.filter(w=>f('modelName').toLowerCase().split(/[^a-z0-9]+/).some(t=>t.startsWith(w))); if(!words.length) continue;
+    const n=/^v(?:ersion)? ?(\d)$/i.exec(v); KITLIST.push(KIT(f('model'),f('modelName')+(n?' V'+n[1]:''),words.join(' '),q.cc.join(' '),n?'V'+n[1]:'',f('card'),f('color'))); KITLIST.at(-1).raw=v; } match(); }catch(_){} })();
 /* Shrink the picture so the order slip stays light. */
 async function load(f){ const u=URL.createObjectURL(f); try{ const i=new Image(); i.src=u; await i.decode(); const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)), c=document.createElement('canvas'); c.width=Math.round(i.naturalWidth*k); c.height=Math.round(i.naturalHeight*k); c.getContext('2d').drawImage(i,0,0,c.width,c.height); return c; } finally{ URL.revokeObjectURL(u); } }
 const PICK={bike:$('bike').closest('label').querySelector('span').innerHTML,peg:$('peg').closest('label').querySelector('span').innerHTML}, SWAP={bike:'Palitan ang picture ng motor',peg:'Palitan ang picture ng decals'};
 for(const k of ['bike','peg']) $(k).onchange=async()=>{ const f=$(k).files[0], L=$(k).closest('label'), q=L.closest('.q'), t=L.querySelector('span'); if(!f) return; t.textContent='Nilo-load ang picture…';
-  try{ pics[k]=await load(f); const i=L.querySelector('img'); i.src=pics[k].toDataURL('image/jpeg',.8); i.hidden=false; L.classList.add('has'); t.textContent=SWAP[k]; clearErr(q); }catch(_){ t.innerHTML=pics[k]?SWAP[k]:PICK[k]; clearErr(q); q.insertAdjacentHTML('beforeend','<p class="err" role="alert">Hindi mabuksan ang picture. Subukan ang JPG o screenshot.</p>'); } };
+  try{ pics[k]=await load(f); sendId=''; const i=L.querySelector('img'); i.src=pics[k].toDataURL('image/jpeg',.8); i.hidden=false; L.classList.add('has'); t.textContent=SWAP[k]; clearErr(q); }catch(_){ t.innerHTML=pics[k]?SWAP[k]:PICK[k]; clearErr(q); q.insertAdjacentHTML('beforeend','<p class="err" role="alert">Hindi mabuksan ang picture. Subukan ang JPG o screenshot.</p>'); } };
 /* "Label: value" lines: the Shop System reads them back with "Paste order". Keep the labels the same in both. */
 const addr=()=>{ const a=val('street').replace(/\s*\n\s*/g,', ').replace(/[\s,.]+$/,''), p=val('prov'); return a.toLowerCase().endsWith(p.toLowerCase())?a:a+', '+p; };
 const lines=()=>[['Pangalan',val('name')],['Cellphone',val('phone')],['Motor',val('model')||'Tingnan sa picture'],['Design',own()?'Gayahin ang picture':'Decalboyz ang gagawa ng design'],['Remarks',val('theme').replace(/\s*\n\s*/g,', ')],['Print',got('print')],['Pagkuha',cod()?'COD':'Ikakabit sa shop'],['Address',cod()?addr():''],['COD fee',cod()?'₱'+COD_FEE:''],['Shipping',cod()?'₱'+shipFee():'']].filter(l=>l[1]);
@@ -137,17 +157,28 @@ async function makeSlip(L){ const W=1080, P=50, c=document.createElement('canvas
   for(const [k,v] of rows){ x.fillStyle='#555'; x.font=`400 28px ${F}`; x.fillText(k,P,y+30); x.fillStyle='#111'; x.font=`600 32px ${F}`; v.forEach((t,i)=>x.fillText(t,P+330,y+30+i*42)); y+=v.length*42+24; x.fillStyle='#ddd'; x.fillRect(P,y-14,W-P*2,2); }
   for(const [t,p] of ph){ x.fillStyle='#111'; x.font=`700 32px ${F}`; x.fillText(t,P,y+44); y+=64; const h=H(p), w=h*p.width/p.height; x.drawImage(p,P,y,w,h); y+=h+26; }
   return new Promise(r=>c.toBlob(r,'image/jpeg',.86)); }
-async function finish(){ const L=lines(); text=['CUSTOM DECAL ORDER','',...L.map(l=>l.join(': ')),'','Sang-ayon ako sa rules: presyo muna, 2 revisions lang, tapos ₱300 pataas na down payment. Hindi na ito maibabalik, pero ibabawas sa final price.'].join('\n'); $('msg').textContent=text;
-  $('msgr').href=`https://m.me/${PAGE_ID}?text=${encodeURIComponent(text)}`; $('sms').href=`sms:${PHONE}${/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(text)}`;
+/* Saves the order where only the shop's admin can read it (admin.html, Orders). Rules: collection web_orders. */
+function small(c){ let k=1, q=.82, u; do{ const d=document.createElement('canvas'); d.width=Math.round(c.width*k); d.height=Math.round(c.height*k); d.getContext('2d').drawImage(c,0,0,d.width,d.height); u=d.toDataURL('image/jpeg',q); k*=.85; q=Math.max(.6,q-.06); }while(u.length>450000); return u; }
+async function post(){ const C=window.DECALBOYZ_FIREBASE, str=o=>Object.fromEntries(Object.entries(o).filter(e=>e[1]).map(([k,v])=>[k,{stringValue:v}]));
+  if(!sendId) sendId=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+  const no='DB-'+sendId.slice(0,5), root=`projects/${C.projectId}/databases/(default)/documents`;
+  const body={writes:[{update:{name:`${root}/web_orders/${sendId}`,fields:str({no,status:'new',name:val('name'),phone:val('phone'),motor:val('model'),text,bike:pics.bike&&small(pics.bike),peg:pics.peg&&small(pics.peg)})},updateTransforms:[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]};
+  const stop=new AbortController(), t=setTimeout(()=>stop.abort(),60000);
+  try{ const r=await fetch(`https://firestore.googleapis.com/v1/${root}:commit?key=${C.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:stop.signal}); if(!r.ok&&r.status!==409) throw new Error('send '+r.status); return no; } finally{ clearTimeout(t); } }
+async function finish(){ const L=lines(); text=['CUSTOM DECAL ORDER','',...L.map(l=>l.join(': ')),'','Sang-ayon ako sa rules: presyo muna, 2 revisions lang, tapos ₱300 pataas na down payment. Hindi na ito maibabalik, pero ibabawas sa final price.'].join('\n');
+  try{ const no=await post(); $('no').textContent=no; $('sentTo').textContent=val('phone'); $('sentMsg').textContent=text; $('chat').href=`https://m.me/${PAGE_ID}?text=${encodeURIComponent(`Hello Decalboyz, nagpadala ako ng order sa website. Order no. ${no}, ${val('name')}.`)}`; try{ localStorage.removeItem(KEY); }catch(_){} return show(5); }catch(e){ console.warn(e); }
+  $('msg').textContent=text; $('msgr').href=`https://m.me/${PAGE_ID}?text=${encodeURIComponent(text)}`; $('sms').href=`sms:${PHONE}${/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(text)}`;
   slipBlob=await makeSlip(L); const r=new FileReader(); r.onload=()=>$('slip').src=r.result; r.readAsDataURL(slipBlob); $('ok').textContent=''; show(4); }
-$('next').onclick=async()=>{ if(!check()) return; if(step<3) return show(step+1); $('next').disabled=true; try{ await finish(); } finally{ $('next').disabled=false; } };
-$('back').onclick=()=>show(step===4?1:step-1);
+async function send(b){ if(b.disabled) return; const t=b.textContent; $('back').disabled=b.disabled=true; b.textContent='Ipinapadala…'; try{ await finish(); } finally{ $('back').disabled=b.disabled=false; if(b.textContent==='Ipinapadala…') b.textContent=t; } }
+$('next').onclick=()=>{ if(!check()) return; step<3?show(step+1):send($('next')); };
+$('again').onclick=()=>send($('again'));
+$('back').onclick=()=>step===5?location.reload():show(step===4?1:step-1);
 $('form').onsubmit=e=>{ e.preventDefault(); $('next').click(); };
 $('save').onclick=async()=>{ const name=`Decalboyz-order-${val('name').replace(/[^A-Za-z0-9]+/g,'')||'decals'}.jpg`, f=new File([slipBlob],name,{type:'image/jpeg'});
   if(/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){ try{ await navigator.share({files:[f]}); return; }catch(e){ if(e.name==='AbortError') return; } }
   const a=document.createElement('a'); a.href=$('slip').src; a.download=name; document.body.append(a); a.click(); a.remove(); };
 $('msgr').onclick=()=>{ const ok=()=>$('ok').textContent='Na-copy na ang order. I-paste sa chat at i-attach ang picture.'; try{ navigator.clipboard.writeText(text).then(ok,()=>{}); }catch(_){} };
-sync(); show(1,false);
+sync(); match(); show(1,false);
 }
 </script>
 </body>
