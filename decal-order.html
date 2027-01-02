@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--text);font:18px/1.45 Inter,system-ui,-appl
 .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:680px;margin:0 auto}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 20px 10px}
 .bar{display:flex;justify-content:space-between;align-items:center;font-weight:600}.logo{font:italic 24px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--text);text-decoration:none}.logo b{font-weight:400;color:var(--red)}
-.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}.prog i{height:6px;border-radius:6px;background:#33333b}.prog i.on{background:var(--red)}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}.prog i{height:6px;border-radius:6px;background:#33333b}.prog i.on{background:var(--red)}
 main{flex:1;padding:14px 20px 28px}
 h1{font:400 36px/1.1 Anton,Impact,sans-serif;margin-bottom:8px;text-wrap:balance}h1:focus{outline:0}.sub{color:var(--muted);margin-bottom:22px}
 .q{margin:0 0 26px;border:0;padding:0}.q>label,.q>legend,.lab{display:block;font-weight:700;font-size:19px;margin-bottom:9px;padding:0}.q small{display:block;color:var(--muted);font-size:16px;font-weight:400;margin-top:2px}
@@ -47,48 +47,37 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
 </head>
 <body>
 <div class="app">
-<header><div class="bar"><a class="logo" href="./">Decal<b>boyz</b></a><span id="count">Step 1 of 5</span></div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></header>
+<header><div class="bar"><a class="logo" href="./">Decal<b>boyz</b></a><span id="count">Step 1 of 4</span></div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
 <main>
 <form id="form" novalidate>
-<section data-step="1"><h1 tabindex="-1">Your motorcycle</h1><p class="sub">You can order for any motorcycle. If we have no template for it yet, we will check first if we can get one.</p>
-  <fieldset class="q" data-need="brand"><legend>Brand</legend><div class="pick" data-pick="brand" data-o="Honda|Yamaha|Suzuki|Kawasaki|Other"></div></fieldset>
-  <div class="q" data-need="model"><label for="model">Model</label><input type="text" id="model" placeholder="Example: Click, Aerox, Raider" autocomplete="off"></div>
-  <fieldset class="q" data-need="version"><legend>Version</legend><div class="pick" data-pick="version" data-o="V1|V2|V3|V4|Not sure|Other"></div><input type="text" id="versionOther" aria-label="Type the version" placeholder="Type the version" style="margin-top:10px" hidden></fieldset>
-  <div class="q" data-need="cc"><label for="cc">Engine size (cc)</label><input type="text" id="cc" inputmode="numeric" placeholder="Example: 125" autocomplete="off"></div>
-  <div class="q" data-need="color"><label for="color">Color of your motorcycle</label><input type="text" id="color" placeholder="Example: matte black" autocomplete="off"></div>
-  <div class="q" data-need="bike"><div class="lab">Picture of your motorcycle<small>Side view, whole motorcycle.</small></div><label class="photo"><input type="file" id="bike" accept="image/*"><img alt="Your motorcycle" hidden><span>Add a picture</span></label></div>
+<section data-step="1"><h1 tabindex="-1">Order form</h1><p class="sub">Show us your motorcycle and pick your decals.</p>
+  <div class="q" data-need="bike"><div class="lab">Picture of your motorcycle</div><label class="photo"><input type="file" id="bike" accept="image/*"><img alt="Your motorcycle" hidden><span>Add a picture</span></label></div>
+  <div class="q"><label for="model">Type of motorcycle<small>You can skip this if you added a picture.</small></label><input type="text" id="model" placeholder="Example: Honda Beat" autocomplete="off"></div>
+  <fieldset class="q" data-need="kind"><legend>Type of decals</legend><div class="pick big" data-pick="kind" data-o="Stock decals~Like the original decals of the motorcycle.|Full decals~Printed design that covers the body.|Help me choose~We will explain the difference and the price."></div></fieldset>
 </section>
-<section data-step="2" hidden><h1 tabindex="-1">Your decals</h1><p class="sub">Tell us what you need, then the design you want.</p>
-  <fieldset class="q" data-need="kind"><legend>What kind of decals?</legend><div class="pick big" data-pick="kind" data-o="Stock decals~Like the original decals of the motorcycle. You can change the color and add a name.|Full decals~Printed design that covers the body of the motorcycle.|Help me choose~We will explain the difference and the price."></div></fieldset>
-  <fieldset class="q" data-need="mode"><legend>Who makes the design?</legend><div class="pick big" data-pick="mode" data-o="I have a design to follow~Send us a picture of the decals you want.|Decalboyz will design it~You choose the colors, name and number."></div></fieldset>
-  <div class="q" id="qPeg" data-need="peg" hidden><div class="lab">Picture of the decals you want</div><label class="photo"><input type="file" id="peg" accept="image/*"><img alt="Design to follow" hidden><span>Add a picture</span></label></div>
-  <div class="q" data-need="colors"><label for="colors">Decal colors you want</label><input type="text" id="colors" placeholder="Example: red and white" autocomplete="off"></div>
-  <div class="q"><label for="theme">Theme, name or number<small>Optional</small></label><textarea id="theme" placeholder="Example: racing style, name JUAN, number 27"></textarea></div>
+<section data-step="2" hidden><h1 tabindex="-1">Your design</h1><p class="sub">Copy a design, or let us make one.</p>
+  <fieldset class="q" data-need="mode"><legend>Who makes the design?</legend><div class="pick big" data-pick="mode" data-o="I have a design to follow~Send us a picture of it.|Decalboyz will design it~No picture needed."></div></fieldset>
+  <div class="q" id="qPeg" data-need="peg" hidden><div class="lab">Picture of the design</div><label class="photo"><input type="file" id="peg" accept="image/*"><img alt="Design to follow" hidden><span>Add a picture</span></label></div>
+  <div class="q"><label for="theme">Colors, name or number<small>Optional</small></label><textarea id="theme" placeholder="Example: red and white, name JUAN"></textarea></div>
+  <fieldset class="q" data-need="print"><legend>Kind of print</legend><div class="pick big" data-pick="print" data-o="Eco-solvent with cold laminate|UV print|Help me choose"></div></fieldset>
 </section>
-<section data-step="3" hidden><h1 tabindex="-1">Print and delivery</h1><p class="sub">Choose how we print it and how you will get it.</p>
-  <fieldset class="q" data-need="print"><legend>Kind of print</legend><div class="pick big" data-pick="print" data-o="Eco-solvent print~Printed sticker with cold laminate on top.|UV print~Printed with UV ink.|Help me choose~We will explain the difference and the price."></div></fieldset>
-  <fieldset class="q" data-need="get"><legend>How will you get it?</legend><div class="pick big" data-pick="get" data-o="Cash on delivery (COD)~We ship it to you. A COD fee and shipping are added to the price.|Install at the shop~Visit us in San Sebastian, Lipa City, Batangas."></div></fieldset>
-  <div class="q"><label for="budget">Your budget<small>Optional. It helps us give you the right price.</small></label><input type="text" id="budget" inputmode="numeric" placeholder="Example: 2000" autocomplete="off"></div>
-</section>
-<section data-step="4" hidden><h1 tabindex="-1">Your details</h1><p class="sub">We use these only for your order.</p>
+<section data-step="3" hidden><h1 tabindex="-1">Your details</h1><p class="sub">We use these only for your order.</p>
   <div class="q" data-need="name"><label for="name">Full name</label><input type="text" id="name" autocomplete="name"></div>
   <div class="q" data-need="phone"><label for="phone">Cellphone number</label><input type="tel" id="phone" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
-  <div class="q" data-need="fb"><label for="fb">Facebook name<small>So we can find your message.</small></label><input type="text" id="fb" autocomplete="off"></div>
-  <div class="q" id="qStreet" data-need="street"><label for="street">House no., street and barangay</label><input type="text" id="street" autocomplete="street-address"></div>
-  <div class="q" data-need="city"><label for="city">City or town</label><input type="text" id="city" placeholder="Example: Lipa City" autocomplete="off"></div>
-  <div class="q" data-need="prov"><label for="prov">Province</label><select id="prov"><option value="">Choose your province</option></select></div>
-  <div class="q" id="qLand"><label for="land">Landmark<small>Optional. It helps the rider find you.</small></label><input type="text" id="land" autocomplete="off"></div>
+  <fieldset class="q" data-need="get"><legend>How will you get it?</legend><div class="pick big" data-pick="get" data-o="Cash on delivery (COD)~We ship it to you.|Install at the shop~Visit us in San Sebastian, Lipa City, Batangas."></div></fieldset>
+  <div class="q" id="qStreet" data-need="street" hidden><label for="street">Complete address</label><textarea id="street" autocomplete="street-address" placeholder="House no., street, barangay, city, landmark"></textarea></div>
+  <div class="q" id="qProv" data-need="prov" hidden><label for="prov">Province</label><select id="prov"><option value="">Choose your province</option></select></div>
   <div class="fees" id="fees" aria-live="polite" hidden></div>
 </section>
-<section data-step="5" hidden><h1 tabindex="-1">Before you send</h1><p class="sub">Please read how our orders work.</p>
+<section data-step="4" hidden><h1 tabindex="-1">Before you send</h1><p class="sub">Please read how our orders work.</p>
   <ol class="rules">
-    <li><b>We agree on the price first</b>We start your layout after we agree on a price. It can still go up or down if the design changes.</li>
-    <li class="hot"><b>2 revisions only</b>After 2 revisions, we need a down payment of at least ₱300 before we continue your layout. It is not refundable, but we take it off your final price. Example: ₱1,300 less ₱300 is ₱1,000 left to pay.</li>
-    <li><b>Paid orders go first</b>Orders with a down payment or full payment are first in line, first come, first served.</li>
-    <li><b>Layouts have a watermark</b>The layout we send for your approval has a Decalboyz watermark.</li>
-    <li><b>Some motorcycles have no template yet</b>We cannot promise a template for every motorcycle. We will tell you first if we can make your decals.</li>
+    <li><b>Price first</b>We agree on the price before the layout. It can go up or down if the design changes.</li>
+    <li class="hot"><b>2 revisions only</b>After that, we need at least ₱300 down payment to continue. It is not refundable, but we take it off your final price.</li>
+    <li><b>Paid orders go first</b>First come, first served.</li>
+    <li><b>Layouts have a watermark</b>This is only for the picture we send you.</li>
+    <li><b>No template yet for some motorcycles</b>We will tell you first if we can make your decals.</li>
     <li><b>Printing takes 2 to 3 days</b>It starts after you approve the layout.</li>
-    <li><b>We accept COD</b>You can pay when your decals arrive. We add a ₱100 COD fee and the shipping fee: ₱100 for Luzon, ₱120 for Visayas and Mindanao.</li>
+    <li><b>COD accepted</b>We add a ₱100 COD fee, plus shipping: ₱100 Luzon, ₱120 Visayas and Mindanao.</li>
   </ol>
   <div class="q" data-need="agree"><label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to these rules.</span></label></div>
 </section>
@@ -107,8 +96,8 @@ footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px max(14px
 const PAGE_ID='100063638780791', PHONE='09171586498', KEY='dz_custom_order';
 const $=i=>document.getElementById(i), all=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TEXT=['model','versionOther','cc','color','colors','theme','budget','name','phone','fb','street','city','prov','land'];
-const ASK={brand:'Choose the brand.',model:'Type the model.',version:'Choose the version, or "Not sure".',cc:'Type the cc of your motorcycle.',color:'Type the color of your motorcycle.',bike:'Add a picture of your motorcycle.',kind:'Choose stock or full decals.',mode:'Choose who makes the design.',peg:'Add a picture of the decals you want.',colors:'Type the colors you want.',print:'Choose the kind of print.',get:'Choose COD or install at the shop.',name:'Type your full name.',phone:'Type an 11-digit number that starts with 09.',fb:'Type your Facebook name.',street:'Type your complete address for delivery.',city:'Type your city or town.',prov:'Choose your province.',agree:'Please read the rules, then check the box.'};
+const TEXT=['model','theme','name','phone','street','prov'];
+const ASK={bike:'Add a picture, or type your motorcycle below.',kind:'Choose the type of decals.',mode:'Choose who makes the design.',peg:'Add a picture of the design.',print:'Choose the kind of print.',name:'Type your full name.',phone:'Type an 11-digit number that starts with 09.',get:'Choose COD or install at the shop.',street:'Type your complete address.',prov:'Choose your province.',agree:'Please read the rules, then check the box.'};
 const pics={bike:null,peg:null}; let step=1, text='', slipBlob=null;
 all('[data-pick]').forEach(d=>d.innerHTML=d.dataset.o.split('|').map(o=>{const [a,b]=o.split('~');return `<label><input type="radio" name="${d.dataset.pick}" value="${esc(a)}"><span>${esc(a)}${b?`<em>${esc(b)}</em>`:''}</span></label>`}).join(''));
 /* Shipping is the same as the limber mat shop for one small parcel (Ryan, 2027-01-02): Luzon 100, Visayas and Mindanao 120. COD fee 100. */
@@ -118,37 +107,37 @@ $('prov').insertAdjacentHTML('beforeend',[['Luzon',LUZON],['Visayas and Mindanao
 const COD_FEE=100, shipFee=()=>LUZON.includes($('prov').value)?100:VISMIN.includes($('prov').value)?120:0;
 const got=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'', val=i=>$(i).value.trim();
 const cod=()=>got('get').startsWith('Cash'), own=()=>got('mode').startsWith('I have');
-const version=()=>got('version')==='Other'?val('versionOther'):got('version');
 const phoneOk=()=>/^(09\d{9}|639\d{9})$/.test(val('phone').replace(/\D/g,''));
-const has={kind:()=>got('kind'),brand:()=>got('brand'),version,mode:()=>got('mode'),print:()=>got('print'),get:()=>got('get'),bike:()=>pics.bike,peg:()=>!own()||pics.peg,colors:()=>own()||val('colors'),phone:phoneOk,street:()=>!cod()||val('street'),agree:()=>$('agree').checked};
-function sync(){ $('versionOther').hidden=got('version')!=='Other'; $('qPeg').hidden=!own(); $('qStreet').hidden=$('qLand').hidden=!cod(); const f=shipFee(); $('fees').hidden=!cod()||!f; $('fees').innerHTML=`<b>Added to the price of your decals</b><p><span>COD fee</span><span>₱${COD_FEE}</span></p><p><span>Shipping</span><span>₱${f}</span></p><p><span>Total added</span><span>₱${COD_FEE+f}</span></p><small>Any down payment is taken off what you pay the rider.</small>`; }
-function keep(){ try{ const d={}; TEXT.forEach(i=>d[i]=$(i).value); ['brand','version','kind','mode','print','get'].forEach(n=>d['_'+n]=got(n)); localStorage.setItem(KEY,JSON.stringify(d)); }catch(_){} }
+const has={kind:()=>got('kind'),mode:()=>got('mode'),print:()=>got('print'),get:()=>got('get'),bike:()=>pics.bike||val('model'),peg:()=>!own()||pics.peg,phone:phoneOk,agree:()=>$('agree').checked};
+function sync(){ $('qPeg').hidden=!own(); $('qStreet').hidden=$('qProv').hidden=!cod(); const f=shipFee(); $('fees').hidden=!cod()||!f; $('fees').innerHTML=`<b>Added to the price of your decals</b><p><span>COD fee</span><span>₱${COD_FEE}</span></p><p><span>Shipping</span><span>₱${f}</span></p><p><span>Total added</span><span>₱${COD_FEE+f}</span></p><small>Any down payment is taken off what you pay the rider.</small>`; }
+function keep(){ try{ const d={}; TEXT.forEach(i=>d[i]=$(i).value); ['kind','mode','print','get'].forEach(n=>d['_'+n]=got(n)); localStorage.setItem(KEY,JSON.stringify(d)); }catch(_){} }
 try{ const d=JSON.parse(localStorage.getItem(KEY)||'{}'); TEXT.forEach(i=>{ if(d[i]) $(i).value=d[i]; }); all('[data-pick] input').forEach(r=>{ if(d['_'+r.name]===r.value) r.checked=true; }); }catch(_){}
-function show(n,focus=true){ step=n; const end=n===6; all('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n); $('done').hidden=!end; $('form').hidden=end;
-  $('count').textContent=end?'Send your order':`Step ${n} of 5`; all('#prog i').forEach((e,i)=>e.classList.toggle('on',i<n)); $('back').hidden=n===1; $('next').hidden=end; $('next').textContent=n===5?'Make my order':'Next'; $('back').style.flex=end?'1':''; $('back').textContent=end?'Change my order':'Back'; $('back').style.fontSize=''; scrollTo(0,0);
+function show(n,focus=true){ step=n; const end=n===5; all('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n); $('done').hidden=!end; $('form').hidden=end;
+  $('count').textContent=end?'Send your order':`Step ${n} of 4`; all('#prog i').forEach((e,i)=>e.classList.toggle('on',i<n)); $('back').hidden=n===1; $('next').hidden=end; $('next').textContent=n===4?'Make my order':'Next'; $('back').style.flex=end?'1':''; $('back').textContent=end?'Change my order':'Back'; $('back').style.fontSize=''; scrollTo(0,0);
   if(focus) (end?$('done'):document.querySelector(`[data-step="${n}"]`)).querySelector('h1').focus({preventScroll:true}); }
 function clearErr(q){ q.classList.remove('bad'); q.querySelector('.err')?.remove(); }
 function check(){ let first=null; all(`[data-step="${step}"] [data-need]`).forEach(q=>{ clearErr(q); const k=q.dataset.need; if(q.hidden||(has[k]?has[k]():val(k))) return; q.classList.add('bad'); q.insertAdjacentHTML('beforeend',`<p class="err" role="alert">${esc(ASK[k])}</p>`); first=first||q; });
   if(first){ first.scrollIntoView({block:'center'}); first.querySelector('input:not([hidden]),textarea')?.focus({preventScroll:true}); } return !first; }
-document.addEventListener('input',e=>{ const q=e.target.closest('.q'); if(q) clearErr(q); sync(); keep(); });
+document.addEventListener('input',e=>{ const q=e.target.closest('.q'); if(q) clearErr(q); sync(); keep(); if(e.target.id==='model') clearErr($('bike').closest('.q')); });
 /* Shrink the picture so the order slip stays light. */
 async function load(f){ const u=URL.createObjectURL(f); try{ const i=new Image(); i.src=u; await i.decode(); const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)), c=document.createElement('canvas'); c.width=Math.round(i.naturalWidth*k); c.height=Math.round(i.naturalHeight*k); c.getContext('2d').drawImage(i,0,0,c.width,c.height); return c; } finally{ URL.revokeObjectURL(u); } }
 for(const k of ['bike','peg']) $(k).onchange=async()=>{ const f=$(k).files[0], L=$(k).closest('label'), q=L.closest('.q'), t=L.querySelector('span'); if(!f) return; t.textContent='Loading picture…';
   try{ pics[k]=await load(f); const i=L.querySelector('img'); i.src=pics[k].toDataURL('image/jpeg',.8); i.hidden=false; L.classList.add('has'); t.textContent='Change picture'; clearErr(q); }catch(_){ t.textContent=pics[k]?'Change picture':'Add a picture'; clearErr(q); q.insertAdjacentHTML('beforeend','<p class="err" role="alert">This picture cannot be opened. Try a JPG or a screenshot.</p>'); } };
 /* "Label: value" lines: the Shop System reads them back with "Paste order". Keep the labels the same in both. */
-const lines=()=>[['Name',val('name')],['Cellphone',val('phone')],['Facebook',val('fb')],['Motorcycle',`${got('brand')==='Other'?'':got('brand')+' '}${val('model')}`],['Version',version()],['Engine',`${val('cc').replace(/\s*cc$/i,'')}cc`],['Motorcycle color',val('color')],['Decals',got('kind')],['Design',own()?'Follow the picture I send':'Decalboyz will design it'],['Decal colors',val('colors')],['Theme, name or number',val('theme').replace(/\s*\n\s*/g,', ')],['Print',got('print')==='Eco-solvent print'?'Eco-solvent print with cold laminate':got('print')],['Get it by',cod()?'COD':'Install at the shop'],['Address',(cod()?val('street')+', ':'')+val('city')+', '+val('prov')],['COD fee',cod()?'₱'+COD_FEE:''],['Shipping',cod()?'₱'+shipFee():''],['Landmark',cod()?val('land'):''],['Budget',val('budget')]].filter(l=>l[1]);
+const addr=()=>{ const a=val('street').replace(/\s*\n\s*/g,', ').replace(/[\s,.]+$/,''), p=val('prov'); return a.toLowerCase().endsWith(p.toLowerCase())?a:a+', '+p; };
+const lines=()=>[['Name',val('name')],['Cellphone',val('phone')],['Motorcycle',val('model')||'See the picture'],['Decals',got('kind')],['Design',own()?'Follow the picture I send':'Decalboyz will design it'],['Colors, name or number',val('theme').replace(/\s*\n\s*/g,', ')],['Print',got('print')],['Get it by',cod()?'COD':'Install at the shop'],['Address',cod()?addr():''],['COD fee',cod()?'₱'+COD_FEE:''],['Shipping',cod()?'₱'+shipFee():'']].filter(l=>l[1]);
 function wrap(x,t,w){ const out=[]; let s=''; for(let word of String(t).split(/\s+/)){ while(x.measureText(word).width>w){ let n=word.length; while(n>1&&x.measureText(word.slice(0,n)).width>w) n--; if(s){ out.push(s); s=''; } out.push(word.slice(0,n)); word=word.slice(n); } const a=s?s+' '+word:word; if(x.measureText(a).width>w&&s){ out.push(s); s=word; }else s=a; } out.push(s); return out; }
 async function makeSlip(L){ const W=1080, P=50, c=document.createElement('canvas'), x=c.getContext('2d'), F='Inter,Arial,sans-serif'; x.font=`600 32px ${F}`; const rows=L.map(([k,v])=>[k,wrap(x,v,W-P*2-330)]), ph=[['My motorcycle',pics.bike],own()&&['Design to follow',pics.peg]].filter(p=>p&&p[1]);
   const H=p=>Math.min(900,(W-P*2)*p.height/p.width); c.width=W; c.height=150+rows.reduce((a,r)=>a+r[1].length*42+24,0)+ph.reduce((a,p)=>a+H(p[1])+90,0)+40;
   x.fillStyle='#fff'; x.fillRect(0,0,W,c.height); x.fillStyle='#0d0d0f'; x.fillRect(0,0,W,110); x.fillStyle='#fff'; x.font=`800 44px ${F}`; x.fillText('DECALBOYZ ORDER',P,71); let y=150;
-  for(const [k,v] of rows){ x.fillStyle='#555'; x.font=`400 28px ${F}`; x.fillText(k==='Theme, name or number'?'Theme, name, number':k,P,y+30); x.fillStyle='#111'; x.font=`600 32px ${F}`; v.forEach((t,i)=>x.fillText(t,P+330,y+30+i*42)); y+=v.length*42+24; x.fillStyle='#ddd'; x.fillRect(P,y-14,W-P*2,2); }
+  for(const [k,v] of rows){ x.fillStyle='#555'; x.font=`400 28px ${F}`; x.fillText(k==='Colors, name or number'?'Colors, name, no.':k,P,y+30); x.fillStyle='#111'; x.font=`600 32px ${F}`; v.forEach((t,i)=>x.fillText(t,P+330,y+30+i*42)); y+=v.length*42+24; x.fillStyle='#ddd'; x.fillRect(P,y-14,W-P*2,2); }
   for(const [t,p] of ph){ x.fillStyle='#111'; x.font=`700 32px ${F}`; x.fillText(t,P,y+44); y+=64; const h=H(p), w=h*p.width/p.height; x.drawImage(p,P,y,w,h); y+=h+26; }
   return new Promise(r=>c.toBlob(r,'image/jpeg',.86)); }
 async function finish(){ const L=lines(); text=['CUSTOM DECAL ORDER','',...L.map(l=>l.join(': ')),'','I agree to the rules: price first, 2 revisions only, then at least ₱300 down payment. It is not refundable, and it is taken off the final price.'].join('\n'); $('msg').textContent=text;
   $('msgr').href=`https://m.me/${PAGE_ID}?text=${encodeURIComponent(text)}`; $('sms').href=`sms:${PHONE}${/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(text)}`;
-  slipBlob=await makeSlip(L); const r=new FileReader(); r.onload=()=>$('slip').src=r.result; r.readAsDataURL(slipBlob); $('ok').textContent=''; show(6); }
-$('next').onclick=async()=>{ if(!check()) return; if(step<5) return show(step+1); $('next').disabled=true; try{ await finish(); } finally{ $('next').disabled=false; } };
-$('back').onclick=()=>show(step===6?1:step-1);
+  slipBlob=await makeSlip(L); const r=new FileReader(); r.onload=()=>$('slip').src=r.result; r.readAsDataURL(slipBlob); $('ok').textContent=''; show(5); }
+$('next').onclick=async()=>{ if(!check()) return; if(step<4) return show(step+1); $('next').disabled=true; try{ await finish(); } finally{ $('next').disabled=false; } };
+$('back').onclick=()=>show(step===5?1:step-1);
 $('form').onsubmit=e=>{ e.preventDefault(); $('next').click(); };
 $('save').onclick=async()=>{ const name=`Decalboyz-order-${val('name').replace(/[^A-Za-z0-9]+/g,'')||'decals'}.jpg`, f=new File([slipBlob],name,{type:'image/jpeg'});
   if(/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){ try{ await navigator.share({files:[f]}); return; }catch(e){ if(e.name==='AbortError') return; } }
